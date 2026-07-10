@@ -34,11 +34,7 @@ export function Portfolio() {
                 <div className="relative h-48 overflow-hidden">
                   <img 
                     src={project.image} 
-<<<<<<< HEAD
                     alt={project.title} 
-=======
-                    alt={project.title}
->>>>>>> main
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
