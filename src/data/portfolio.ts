@@ -164,58 +164,6 @@ export const DATA = {
   ],
   projects: [
     {
-<<<<<<< HEAD
-      id: 1,
-      title: "Hotel Booking App",
-      category: "Web Application",
-      description: "A responsive hotel booking application with intuitive search functionality and modern UI.",
-      image: "hotel.png",
-      tech: ["React.js", "TypeScript", "TailwindCSS", "Vite"],
-      link: "https://hotel-booking-app-ji4l-fxed06wn6-mujahid-ali-s-projects.vercel.app/",
-      github: "https://github.com/Mujahidali1232"
-    },
-    {
-      id: 2,
-      title: "React Admin Panel",
-      category: "Dashboard",
-      description: "A fully functional admin panel to streamline administrative workflows with data visualization.",
-      image: "admin.png",
-      tech: ["React.js", "JavaScript", "TailwindCSS"],
-      link: "https://case-study-qfw4.vercel.app/",
-      github: "https://github.com/Mujahidali1232"
-    },
-    {
-      id: 3,
-      title: "Case Study",
-      category: "Design Implementation",
-      description: "A visually engaging case study project focused on responsive layouts and seamless image integration.",
-      image: "kitchen.png",
-      tech: ["React.js", "TypeScript", "Material UI", "Tailwind CSS"],
-      link: "https://vercel.com/mujahid-ali-s-projects/case-study",
-      github: "https://github.com/Mujahidali1232"
-    },
-        {
-      id: 5,
-      title: "mujahid-portfolio",
-      category: "My personal portfolio and project showcase",
-      description: "Portfolio of a web developer highlighting frontend, backend, and database-driven projects..",
-      image: "portflio.png",
-      tech: ["React.js", "TypeScript", "Material UI", "Tailwind CSS"],
-      link: "https://personal-portfolio-jet-xi-24.vercel.app/",
-      github: "https://github.com/Mujahidali1232/personal-portfolio"
-    },
-    {
-      id: 4,
-      title: "Todo App",
-      category: "Web Application",
-      description: "A simple and effective Todo app built with React to manage your daily tasks efficiently.",
-      image: "todo.jpg",
-      tech: ["React.js", "JavaScript", "CSS"],
-      link: "https://todo-app-delta-gilt-46.vercel.app/",
-      github: "https://github.com/Mujahidali1232"
-    }
-  ]
-=======
         "id": 1,
         "title": "Hotel Booking App",
         "category": "Web Application",
@@ -375,5 +323,4 @@ export const DATA = {
         "github": "https://github.com/Mujahidali1232/National-auto-parts"
     }
 ]
->>>>>>> main
 };
