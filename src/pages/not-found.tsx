@@ -1,21 +1,24 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { Link } from "wouter";
+import { useDocumentMeta } from "@/hooks/use-portfolio";
 
 export default function NotFound() {
+  useDocumentMeta({ title: "Page not found | Mujahid Ali", description: "The page you are looking for does not exist." });
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+    <section className="relative flex min-h-[80vh] items-center pt-24">
+      <div aria-hidden className="bg-grid mask-radial pointer-events-none absolute inset-0 -z-10" />
+      <div className="container text-center">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Error 404</p>
+        <h1 className="display mt-5 text-5xl sm:text-7xl">
+          Page <span className="serif-accent">not found</span>
+        </h1>
+        <p className="mx-auto mt-5 max-w-md text-muted-foreground">
+          The page you're looking for doesn't exist or has moved.
+        </p>
+        <Link href="/" className="btn-primary mt-9">
+          <ArrowLeft className="h-4 w-4" /> Back to home
+        </Link>
+      </div>
+    </section>
   );
 }

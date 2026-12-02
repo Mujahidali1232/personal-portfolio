@@ -1,326 +1,582 @@
-import { LucideIcon } from "lucide-react";
-import { 
-  Palette, 
-  Layout, 
-  Server, 
-  Globe
-} from "lucide-react";
+/**
+ * Single source of truth for all portfolio content.
+ *
+ * Everything rendered on the site comes from this file, so updating your
+ * details, projects, experience or FAQ never requires touching a component.
+ *
+ * Honesty rule: only add facts you can stand behind. Testimonials stay empty
+ * until you have real, attributable client reviews — the section hides itself
+ * automatically while the list is empty.
+ */
+
+export const SITE_URL = "https://personal-portfolio-qz1e.vercel.app";
+
+/* ------------------------------------------------------------------ */
+/* Types                                                               */
+/* ------------------------------------------------------------------ */
+
+export type ProjectCategory = "Client Work" | "Full Stack" | "Frontend" | "Dashboard";
+
+export interface CaseStudy {
+  role: string;
+  type: string;
+  overview: string;
+  challenge: string;
+  approach: string[];
+  features: string[];
+  outcome: string;
+  learnings?: string;
+  gallery?: string[];
+}
 
 export interface Project {
-  id: number;
+  slug: string;
   title: string;
-  category: string;
-  description: string;
-  image: string;
+  /** Client or organisation the project was built for. */
+  client?: string;
+  /** Industry, shown on featured cards. */
+  sector?: string;
+  category: ProjectCategory;
+  summary: string;
+  /** Real screenshot. Leave empty to show a generated cover instead. */
+  image?: string;
   tech: string[];
-  link: string;
-  github: string;
+  live?: string;
+  /** Optional label for the live link, e.g. when it opens a login screen. */
+  liveLabel?: string;
+  github?: string;
+  featured?: boolean;
+  caseStudy?: CaseStudy;
 }
 
 export interface Service {
-  id: number;
   title: string;
   description: string;
-  icon: LucideIcon;
+  deliverables: string[];
+  icon: "layers" | "layout" | "server" | "dashboard" | "figma" | "gauge";
 }
 
-export interface Skill {
+export interface SkillGroup {
+  title: string;
+  description: string;
+  items: string[];
+}
+
+export interface ExperienceItem {
+  period: string;
+  role: string;
+  org: string;
+  location: string;
+  summary: string;
+  highlights: string[];
+  stack: string[];
+}
+
+export interface Testimonial {
+  quote: string;
   name: string;
-  level: number; // 1-100
-  category: "frontend" | "backend" | "tools";
-  image: string;
-  url: string;
+  title: string;
+  source?: string;
+  sourceUrl?: string;
 }
 
-export const DATA = {
-  profile: {
-    name: "Mujahid Ali",
-    role: "Frontend Developer",
-    tagline: "Building seamless digital experiences with modern web technologies.",
-    about: "Self-driven and detail-oriented Frontend Developer with a proven track record of delivering high-quality, scalable web interfaces. Committed to writing clean code, optimizing performance, and creating seamless user experiences.",
-    experience: "1+",
-    projects_completed: "30+",
-    clients: "24+",
-    email: "aleemujahid445@gmail.com",
-    phone: "+92 3063358996",
-    location: "Pakistan",
-    social: {
-      github: "https://github.com/",
-      linkedin: "https://linkedin.com/",
-      twitter: "https://twitter.com/",
-    }
+export interface Faq {
+  q: string;
+  a: string;
+}
+
+/* ------------------------------------------------------------------ */
+/* Profile                                                             */
+/* ------------------------------------------------------------------ */
+
+export const PROFILE = {
+  name: "Mujahid Ali",
+  firstName: "Mujahid",
+  role: "Full Stack Developer",
+  location: "Pakistan",
+  timezone: "PKT · UTC+5",
+  availability: "Open to remote roles & international projects",
+  summary:
+    "I build modern, scalable, responsive web applications and digital experiences using modern frontend and backend technologies.",
+  about: [
+    "I'm a full stack developer from Pakistan who enjoys turning ideas into products people can actually use. On the frontend I work with React, Next.js and TypeScript; on the backend I build with PHP, Laravel, MySQL and REST APIs.",
+    "My focus is the part clients feel most: interfaces that are fast and easy to use, backends that are structured and maintainable, and code that the next developer can pick up without a headache.",
+    "I work remotely with clear communication, regular progress updates and a staging link early — so you see real progress, not a surprise at the end.",
+  ],
+  experienceYears: "1+",
+  email: "aleemujahid445@gmail.com",
+  phone: "+92 306 3358996",
+  whatsapp: "923063358996",
+  photo: "/mujahid.jpeg",
+  social: {
+    github: "https://github.com/Mujahidali1232",
+    // Add your profile URLs here — empty values are hidden automatically.
+    linkedin: "",
+    twitter: "",
   },
-  skills: [
-    {
-      name: "React.js",
-      level: 90,
-      category: "frontend",
-      image: "reactlogo.png",
-      url: "https://reactjs.org/"
-    },
-    {
-      name: "Next.js",
-      level: 85,
-      category: "frontend",
-      image: "next..svg",
-      url: "https://nextjs.org/"
-    },
-    {
-      name: "TypeScript",
-      level: 80,
-      category: "frontend",
-      image: "tslogo.png",
-      url: "https://www.typescriptlang.org/"
-    },
-    {
-      name: "Tailwind CSS",
-      level: 95,
-      category: "frontend",
-      image: "tslogo.jfif",
-      url: "https://tailwindcss.com/"
-    },
-    {
-      name: "JavaScript",
-      level: 90,
-      category: "frontend",
-      image: "js.jfif",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
-    },
-    {
-      name: "Material UI",
-      level: 85,
-      category: "frontend",
-      image: "mui.jfif",
-      url: "https://mui.com/"
-    },
-    {
-      name: "Vite",
-      level: 85,
-      category: "tools",
-      image: "vite.png",
-      url: "https://vitejs.dev/"
-    },
-    {
-      name: "PHP",
-      level: 60,
-      category: "backend",
-      image: "php.jfif",
-      url: "https://www.php.net/"
-    },
-    {
-      name: "MySQL",
-      level: 60,
-      category: "backend",
-      image: "sql.png",
-      url: "https://www.mysql.com/"
-    },
-    {
-      name: "WordPress",
-      level: 70,
-      category: "tools",
-      image: "press.jfif",
-      url: "https://wordpress.org/"
-    },
-    {
-      name: "CSS",
-      level: 70,
-      category: "tools",
-      image: "css.png",
-      url: "https://developer.mozilla.org/en-US/docs/Web/CSS"
-    },
-    {
-      name: "ChatGPT",
-      level: 95,
-      category: "tools",
-      image: "gpt.svg",
-      url: "https://chat.openai.com/"
-    }
-  ],
-  services: [
-    {
-      id: 1,
-      title: "Frontend Development",
-      description: "Building responsive, interactive, and pixel-perfect user interfaces using React, Next.js, and Tailwind CSS.",
-      icon: Layout
-    },
-    {
-      id: 2,
-      title: "Web Application",
-      description: "Developing robust and scalable web applications with modern architecture and best practices.",
-      icon: Globe
-    },
-    {
-      id: 3,
-      title: "UI Implementation",
-      description: "Translating Figma/Adobe XD designs into clean, semantic, and accessible code.",
-      icon: Palette
-    },
-    {
-      id: 4,
-      title: "API Integration",
-      description: "Seamlessly integrating RESTful APIs to connect your frontend with powerful backend services.",
-      icon: Server
-    }
-  ],
-  projects: [
-    {
-        "id": 1,
-        "title": "Hotel Booking App",
-        "category": "Web Application",
-        "description": "A responsive hotel booking application with intuitive search functionality and modern UI.",
-        "image": "hotel.png",
-        "tech": [
-            "React.js",
-            "TypeScript",
-            "TailwindCSS",
-            "Vite"
-        ],
-        "link": "https://hotel-booking-app-ji4l-fxed06wn6-mujahid-ali-s-projects.vercel.app/",
-        "github": "https://github.com/Mujahidali1232"
-    },
-    {
-        "id": 2,
-        "title": "React Admin Panel",
-        "category": "Dashboard",
-        "description": "A fully functional admin panel to streamline administrative workflows with data visualization.",
-        "image": "admin.png",
-        "tech": [
-            "React.js",
-            "JavaScript",
-            "TailwindCSS"
-        ],
-        "link": "https://case-study-qfw4.vercel.app/",
-        "github": "https://github.com/Mujahidali1232"
-    },
-    {
-        "id": 3,
-        "title": "Case Study",
-        "category": "Design Implementation",
-        "description": "A visually engaging case study project focused on responsive layouts and seamless image integration.",
-        "image": "kitchen.png",
-        "tech": [
-            "React.js",
-            "TypeScript",
-            "Material UI",
-            "Tailwind CSS"
-        ],
-        "link": "https://vercel.com/mujahid-ali-s-projects/case-study",
-        "github": "https://github.com/Mujahidali1232"
-    },
-    {
-        "id": 5,
-        "title": "mujahid-portfolio",
-        "category": "My personal portfolio and project showcase",
-        "description": "Portfolio of a web developer highlighting frontend, backend, and database-driven projects..",
-        "image": "portflio.png",
-        "tech": [
-            "React.js",
-            "TypeScript",
-            "Material UI",
-            "Tailwind CSS"
-        ],
-        "link": "https://personal-portfolio-jet-xi-24.vercel.app/",
-        "github": "https://github.com/Mujahidali1232/personal-portfolio"
-    },
-    {
-        "id": 4,
-        "title": "Todo App",
-        "category": "Web Application",
-        "description": "A simple and effective Todo app built with React to manage your daily tasks efficiently.",
-        "image": "todo.jpg",
-        "tech": [
-            "React.js",
-            "JavaScript",
-            "CSS"
-        ],
-        "link": "https://todo-app-delta-gilt-46.vercel.app/",
-        "github": "https://github.com/Mujahidali1232"
-    },
-    {
-        "id": 8,
-        "title": "Healthcare-Management-Professional-Portal-Dashboard",
-        "category": "JavaScript",
-        "description": " A modern dual-portal dashboard for healthcare facility management and professional shift tracking, built with React 19, Vite, and Framer Motion.",
-        "image": "landing_page.jpg",
-        "tech": [
-            "React 19",
-            "Vite",
-            "Framer Motion"
-        ],
-        "link": "https://github.com/Mujahidali1232/Healthcare-Management-Professional-Portal-Dashboard",
-        "github": "https://github.com/Mujahidali1232/Healthcare-Management-Professional-Portal-Dashboard"
-    },
-    {
-        "id": 10,
-        "title": "ovatify",
-        "category": "HTML",
-        "description": "🎵 A premium music creation & management platform built with Laravel 12 — featuring AI-powered track generation, marketplace for beats & vocals, Stripe payments, and a sleek dark-themed dashboard.",
-        "image": "Home Dashboard.JPG",
-        "tech": [
-            "Laravel 12",
-            "Stripe",
-            "AI Integration",
-            "Blade"
-        ],
-        "link": "https://github.com/Mujahidali1232/ovatify",
-        "github": "https://github.com/Mujahidali1232/ovatify"
-    },
-    {
-        "id": 11,
-        "title": "php-travel-blog",
-        "category": "PHP",
-        "description": "A professional PHP Travel Blog with MVC architecture, secure authentication, admin dashboard, and responsive UI using Bootstrap 5. Features full CRUD, image uploads, SEO, comment moderation, and scalable database design. Production-ready and ideal for portfolio or real-world projects.",
-        "image": "Web8.webp",
-        "tech": [
-            "PHP",
-            "MySQL",
-            "Bootstrap 5",
-            "MVC Architecture"
-        ],
-        "link": "https://php-travel-blog.vercel.app",
-        "github": "https://github.com/Mujahidali1232/php-travel-blog"
-    },
-    {
-        "id": 13,
-        "title": "React-Store",
-        "category": "TypeScript",
-        "description": "Repository React-Store",
-        "image": "React_store.JPG",
-        "tech": [
-            "React.js",
-            "TypeScript",
-            "Tailwind CSS"
-        ],
-        "link": "https://react-store-eight-gamma.vercel.app",
-        "github": "https://github.com/Mujahidali1232/React-Store"
-    },
-    {
-        "id": 15,
-        "title": "ReactAllInOne-CaseStudy",
-        "category": "Web Application",
-        "description": "Repository ReactAllInOne-CaseStudy",
-        "image": "Web13.webp",
-        "tech": [
-            "React.js",
-            "Tailwind CSS",
-            "TypeScript"
-        ],
-        "link": "https://github.com/Mujahidali1232/ReactAllInOne-CaseStudy",
-        "github": "https://github.com/Mujahidali1232/ReactAllInOne-CaseStudy"
-    },
-    {
-        "id": 16,
-        "title": "National-auto-parts",
-        "category": "JavaScript",
-        "description": "Official website for National Auto Parts Co. (NAPCO), a leading Land Rover parts specialist in the UAE since 1963. Built with React, Vite, and Tailwind CSS",
-        "image": "home.JPG",
-        "tech": [
-            "React.js",
-            "Vite",
-            "Tailwind CSS"
-        ],
-        "link": "https://github.com/Mujahidali1232/National-auto-parts",
-        "github": "https://github.com/Mujahidali1232/National-auto-parts"
-    }
-]
 };
+
+/* ------------------------------------------------------------------ */
+/* Projects                                                            */
+/* ------------------------------------------------------------------ */
+
+const GH = "https://github.com/Mujahidali1232";
+
+export const PROJECTS: Project[] = [
+  /* ---- Client work: live production websites ------------------------ */
+  /* Descriptions and stacks are taken from what each live site shows.    */
+  {
+    slug: "ingenev",
+    title: "INGENEV",
+    client: "Ingenev Power",
+    category: "Client Work",
+    sector: "Energy infrastructure",
+    summary:
+      "Marketing platform for a modular, behind-the-meter power company supplying 5–100 MW to mission-critical facilities — with an interactive 3D hardware viewer, a cost calculator and a deployment inquiry flow.",
+    image: "/projects/ingenev.webp",
+    tech: ["Next.js", "React", "Tailwind CSS", "3D Viewer", "Turnstile"],
+    live: "https://www.ingenevpower.com/",
+    featured: true,
+  },
+  {
+    slug: "mprog",
+    title: "MProG",
+    client: "Mobile Product Genius",
+    category: "Client Work",
+    sector: "Automotive training & events",
+    summary:
+      "Bilingual (English / German) website for an automotive training, consulting and premium-events agency — cinematic video hero, service pages and an insights section.",
+    image: "/projects/mprog.webp",
+    tech: ["Next.js", "React", "Tailwind CSS", "i18n (EN/DE)", "Vercel"],
+    live: "https://mprog-website.vercel.app/",
+    github: `${GH}/mprog-website`,
+    featured: true,
+  },
+  {
+    slug: "kapl",
+    title: "KAPL",
+    client: "King Abdulaziz Public Library",
+    category: "Client Work",
+    sector: "Culture & public services",
+    summary:
+      "Official bilingual (Arabic / English) website for King Abdulaziz Public Library in Saudi Arabia — library services, cultural projects, a media centre and online e-services for researchers.",
+    image: "/projects/kapl.webp",
+    tech: ["Angular", "Bootstrap", "Arabic / English", "E-Services"],
+    live: "https://kapl.org.sa/en",
+    featured: true,
+  },
+  {
+    slug: "qhmc-pro",
+    title: "QHMC Pro",
+    client: "Quality Home Medical Care",
+    category: "Client Work",
+    sector: "Healthcare SaaS",
+    summary:
+      "Quality Homecare System — a web application for homecare agencies, used behind a secure staff login to run day-to-day homecare operations.",
+    image: "/projects/qhmc.webp",
+    tech: ["Laravel", "PHP", "MySQL", "jQuery", "Bootstrap"],
+    live: "https://qhmcpro.com/",
+    liveLabel: "Visit app (login)",
+    featured: true,
+  },
+  {
+    slug: "yeyo-rental",
+    title: "YEYO Rental",
+    client: "YEYO",
+    category: "Client Work",
+    sector: "Car rental & mobility",
+    summary:
+      "Car and van rental booking platform — pickup and return search with dates, fleet listings with daily pricing, subscriptions, corporate rates, account management and English / French with multi-currency.",
+    image: "/projects/yeyo.webp",
+    tech: ["Tailwind CSS", "Bootstrap", "jQuery", "Leaflet Maps", "EN / FR"],
+    live: "https://rental.yeyocar.com/",
+    featured: true,
+  },
+  {
+    slug: "ovatify",
+    title: "Ovatify",
+    category: "Full Stack",
+    summary:
+      "A music creation and management platform built with Laravel 12 — AI-powered track generation, a marketplace for beats and vocals, Stripe payments and a dark-themed dashboard.",
+    image: "/projects/ovatify.webp",
+    tech: ["Laravel 12", "PHP", "MySQL", "Stripe", "AI Integration", "Blade"],
+    github: `${GH}/ovatify`,
+    featured: true,
+    caseStudy: {
+      role: "Full Stack Developer",
+      type: "Web platform · Marketplace",
+      overview:
+        "Ovatify is a platform for music creators to generate tracks with AI, manage their catalogue and buy or sell beats and vocals in a built-in marketplace.",
+      challenge:
+        "The product combines three very different concerns in one application: AI-assisted content generation, a two-sided marketplace and paid transactions. Each needed to feel like part of one coherent product while staying separate enough in code to evolve independently.",
+      approach: [
+        "Built on Laravel 12 with a clear separation between marketplace, payments and generation features so each area can grow without tangling the others.",
+        "Integrated Stripe for checkout so purchases of beats and vocals are handled by a proven payment provider instead of custom payment logic.",
+        "Connected an AI generation service behind the application's own endpoints, keeping provider details out of the UI.",
+        "Designed a dark-themed dashboard with Blade templates so creators can manage tracks, listings and purchases in one place.",
+      ],
+      features: [
+        "AI-powered track generation",
+        "Marketplace for beats and vocals",
+        "Stripe-powered payments",
+        "Creator dashboard for managing tracks and listings",
+        "Authentication and user accounts",
+      ],
+      outcome:
+        "A working full stack platform that brings content generation, a marketplace and payments together in a single Laravel codebase.",
+    },
+  },
+  {
+    slug: "php-travel-blog",
+    title: "PHP Travel Blog",
+    category: "Full Stack",
+    summary:
+      "A travel blog built on a custom MVC architecture with secure authentication, an admin dashboard, full CRUD, image uploads, SEO and comment moderation.",
+    tech: ["PHP", "MySQL", "Bootstrap 5", "MVC"],
+    github: `${GH}/php-travel-blog`,
+    caseStudy: {
+      role: "Full Stack Developer",
+      type: "Content platform · CMS",
+      overview:
+        "A complete blogging platform for travel content: public pages for readers and an admin area to write, publish and moderate posts and comments.",
+      challenge:
+        "Build a content system without a framework doing the heavy lifting — routing, authentication, database access and an admin area all had to be structured cleanly so the project stays maintainable as it grows.",
+      approach: [
+        "Implemented an MVC structure in plain PHP to separate routing, data access and views.",
+        "Designed a relational MySQL schema for posts, categories, users and comments.",
+        "Added secure authentication and an admin dashboard for managing content.",
+        "Built the responsive interface with Bootstrap 5 and added SEO-friendly page structure.",
+      ],
+      features: [
+        "Full CRUD for posts",
+        "Image uploads",
+        "Admin dashboard",
+        "Comment moderation",
+        "SEO-friendly pages",
+        "Responsive layout",
+      ],
+      outcome:
+        "A deployable content platform demonstrating backend fundamentals: MVC architecture, authentication, relational data and an admin workflow.",
+    },
+  },
+  {
+    slug: "healthcare-portal",
+    title: "Healthcare Management Portal",
+    category: "Dashboard",
+    summary:
+      "A dual-portal dashboard for healthcare facility management and professional shift tracking, built with React 19, Vite and Framer Motion.",
+    image: "/projects/healthcare.webp",
+    tech: ["React 19", "Vite", "Framer Motion", "JavaScript"],
+    live: "https://healthcare-management-professional-wine.vercel.app",
+    github: `${GH}/Healthcare-Management-Professional-Portal-Dashboard`,
+    caseStudy: {
+      role: "Frontend Developer",
+      type: "Dashboard · Two user portals",
+      overview:
+        "A healthcare staffing product with two separate experiences: one portal for facilities that need staff, and one for professionals who track their shifts.",
+      challenge:
+        "Two audiences with different goals share one product. Facilities care about coverage and compliance; professionals care about their shifts. The interface had to serve both without becoming cluttered or confusing.",
+      approach: [
+        "Split the product into two portals with their own navigation and dashboards while sharing components underneath.",
+        "Built on React 19 and Vite for a fast development loop and quick page loads.",
+        "Used Framer Motion for restrained transitions that make state changes easier to follow.",
+        "Created a marketing landing page that explains the service and routes each audience to the right portal.",
+      ],
+      features: [
+        "Facility management portal",
+        "Professional shift-tracking portal",
+        "Landing page with clear calls to action",
+        "Animated, responsive UI",
+      ],
+      outcome:
+        "A clear two-portal frontend where each audience gets a focused dashboard instead of one overloaded screen.",
+    },
+  },
+  {
+    slug: "national-auto-parts",
+    title: "National Auto Parts (NAPCO)",
+    category: "Frontend",
+    summary:
+      "Website for National Auto Parts Co. (NAPCO), a Land Rover parts specialist in the UAE since 1963. Built with React, Vite and Tailwind CSS.",
+    image: "/projects/napco.webp",
+    tech: ["React", "Vite", "Tailwind CSS"],
+    github: `${GH}/National-auto-parts`,
+    caseStudy: {
+      role: "Frontend Developer",
+      type: "Business website",
+      overview:
+        "A company website for an established Land Rover parts specialist in the UAE, presenting the business, its history and its products online.",
+      challenge:
+        "An established business needed a modern web presence that communicates decades of trust while remaining simple for customers to navigate on any device.",
+      approach: [
+        "Built a component-based React site with Vite for fast loads.",
+        "Used Tailwind CSS to keep the design consistent across pages and breakpoints.",
+        "Structured content so customers can quickly find the company, its parts range and contact details.",
+      ],
+      features: [
+        "Responsive company website",
+        "Reusable React components",
+        "Consistent design system with Tailwind CSS",
+      ],
+      outcome:
+        "A modern, responsive website that gives a long-standing business a clean, professional presence online.",
+    },
+  },
+  {
+    slug: "hotel-booking-app",
+    title: "Hotel Booking App",
+    category: "Frontend",
+    summary:
+      "A responsive hotel booking application with intuitive search and a modern interface.",
+    image: "/projects/hotel.webp",
+    tech: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+    live: "https://hotel-booking-app-5z81.vercel.app",
+    github: `${GH}/hotel-booking-app`,
+  },
+  {
+    slug: "react-admin-panel",
+    title: "React Admin Panel",
+    category: "Dashboard",
+    summary:
+      "An admin panel that streamlines administrative workflows with data visualisation.",
+    image: "/projects/admin.webp",
+    tech: ["React", "JavaScript", "Tailwind CSS"],
+    live: "https://case-study-qfw4.vercel.app/",
+    github: `${GH}/React.adminPannel`,
+  },
+  {
+    slug: "react-store",
+    title: "React Store",
+    category: "Frontend",
+    summary: "An e-commerce storefront built with React and TypeScript.",
+    image: "/projects/react-store.webp",
+    tech: ["React", "TypeScript", "Tailwind CSS"],
+    live: "https://react-store-eight-gamma.vercel.app",
+    github: `${GH}/React-Store`,
+  },
+  {
+    slug: "kitchen-case-study",
+    title: "Kitchen Case Study",
+    category: "Frontend",
+    summary:
+      "A design implementation focused on responsive layouts and seamless image integration.",
+    image: "/projects/kitchen.webp",
+    tech: ["React", "TypeScript", "Material UI", "Tailwind CSS"],
+    live: "https://case-study-tau-eight.vercel.app",
+    github: `${GH}/case_study`,
+  },
+  {
+    slug: "react-all-in-one",
+    title: "ReactAllInOne Case Study",
+    category: "Frontend",
+    summary: "A collection of React patterns and UI implementations in one project.",
+    tech: ["React", "TypeScript", "Tailwind CSS"],
+    github: `${GH}/ReactAllInOne-CaseStudy`,
+  },
+  {
+    slug: "todo-app",
+    title: "Todo App",
+    category: "Frontend",
+    summary: "A simple, effective task manager for organising daily work.",
+    image: "/projects/todo.webp",
+    tech: ["React", "JavaScript", "CSS"],
+    live: "https://todo-app-delta-gilt-46.vercel.app/",
+    github: `${GH}/Todo-App`,
+  },
+];
+
+export const CASE_STUDIES = PROJECTS.filter((p) => p.caseStudy);
+
+/* ------------------------------------------------------------------ */
+/* Skills                                                              */
+/* ------------------------------------------------------------------ */
+
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    title: "Frontend",
+    description: "Interfaces that are fast, accessible and easy to maintain.",
+    items: ["React.js", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS"],
+  },
+  {
+    title: "Backend",
+    description: "Structured server-side logic, data models and APIs.",
+    items: ["PHP", "Laravel", "MySQL", "REST APIs"],
+  },
+  {
+    title: "UI",
+    description: "Consistent design systems across every screen size.",
+    items: ["Tailwind CSS", "Material UI", "Bootstrap", "Responsive Design"],
+  },
+  {
+    title: "Tools & Workflow",
+    description: "Version control, design handoff and AI-assisted development.",
+    items: ["Git", "GitHub", "Figma", "Cursor", "Claude", "ChatGPT", "GitHub Copilot"],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Services                                                            */
+/* ------------------------------------------------------------------ */
+
+export const SERVICES: Service[] = [
+  {
+    title: "Full Stack Web Applications",
+    description:
+      "End-to-end products — database, backend, APIs and frontend — built as one coherent system.",
+    deliverables: ["Laravel / PHP backend", "React or Next.js frontend", "MySQL data model", "Deployment"],
+    icon: "layers",
+  },
+  {
+    title: "Frontend Development",
+    description:
+      "Responsive, fast interfaces with React, Next.js and TypeScript that feel good to use.",
+    deliverables: ["Component architecture", "Responsive layouts", "Animations", "SEO basics"],
+    icon: "layout",
+  },
+  {
+    title: "Backend & REST APIs",
+    description:
+      "Clean, documented APIs and server logic your frontend and mobile apps can rely on.",
+    deliverables: ["REST endpoints", "Authentication", "Database design", "Third-party integrations"],
+    icon: "server",
+  },
+  {
+    title: "Dashboards & Admin Panels",
+    description:
+      "Internal tools that turn data and workflows into clear, usable screens.",
+    deliverables: ["Role-based views", "Tables & filters", "Charts", "CRUD workflows"],
+    icon: "dashboard",
+  },
+  {
+    title: "Figma to Code",
+    description:
+      "Pixel-accurate implementation of your designs as clean, reusable, accessible components.",
+    deliverables: ["Design-faithful UI", "Reusable components", "Tailwind / MUI", "Cross-browser QA"],
+    icon: "figma",
+  },
+  {
+    title: "Improvements & Maintenance",
+    description:
+      "Fixing bugs, improving performance and adding features to existing React or Laravel apps.",
+    deliverables: ["Bug fixing", "Performance tuning", "Refactoring", "New features"],
+    icon: "gauge",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Experience — edit with your employers, clients and dates            */
+/* ------------------------------------------------------------------ */
+
+export const EXPERIENCE: ExperienceItem[] = [
+  {
+    period: "Current",
+    role: "Full Stack Developer",
+    org: "Freelance & client projects",
+    location: "Remote",
+    summary:
+      "Building web applications end to end with Laravel, PHP and MySQL on the backend and React on the frontend.",
+    highlights: [
+      "Built Ovatify, a Laravel 12 platform with AI-assisted track generation, a marketplace and Stripe payments.",
+      "Developed the company website for National Auto Parts Co. (NAPCO) with React, Vite and Tailwind CSS.",
+      "Built a PHP MVC travel blog with authentication, admin dashboard and comment moderation.",
+    ],
+    stack: ["Laravel", "PHP", "MySQL", "React", "Tailwind CSS", "Stripe"],
+  },
+  {
+    period: "Earlier",
+    role: "Frontend Developer",
+    org: "Product & portfolio projects",
+    location: "Remote",
+    summary:
+      "Focused on React and TypeScript, building dashboards, storefronts and booking interfaces.",
+    highlights: [
+      "Built a dual-portal healthcare dashboard with React 19, Vite and Framer Motion.",
+      "Shipped a hotel booking app, an e-commerce storefront and an admin panel with data visualisation.",
+      "Implemented responsive designs with Tailwind CSS and Material UI.",
+    ],
+    stack: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Material UI"],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Process                                                             */
+/* ------------------------------------------------------------------ */
+
+export const PROCESS = [
+  {
+    title: "Discovery",
+    description:
+      "We talk through your goals, users, timeline and budget so we agree on what success looks like.",
+  },
+  {
+    title: "Scope & Plan",
+    description:
+      "You receive a clear written scope with features, milestones and a quote before any work begins.",
+  },
+  {
+    title: "Build & Review",
+    description:
+      "Work happens in short iterations with a staging link early, so you review real progress as it happens.",
+  },
+  {
+    title: "Launch & Support",
+    description:
+      "Deployment, final checks and a clean handoff — plus support for fixes and next steps after launch.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Testimonials — add only genuine, attributable reviews               */
+/* ------------------------------------------------------------------ */
+
+export const TESTIMONIALS: Testimonial[] = [];
+
+/* ------------------------------------------------------------------ */
+/* FAQ                                                                 */
+/* ------------------------------------------------------------------ */
+
+export const FAQS: Faq[] = [
+  {
+    q: "What kind of projects do you take on?",
+    a: "Web applications, dashboards and admin panels, business websites, and backend/API work. I'm comfortable owning a project end to end or joining an existing team for frontend or backend tasks.",
+  },
+  {
+    q: "Do you work with international clients?",
+    a: "Yes. I work remotely and I'm based in Pakistan (UTC+5). Most work happens asynchronously, and I can schedule calls that overlap with UK, European, Gulf and US business hours.",
+  },
+  {
+    q: "Can you work on both frontend and backend?",
+    a: "Yes. I build frontends with React, Next.js and TypeScript, and backends with PHP, Laravel, MySQL and REST APIs — so one developer can take a feature from database to UI.",
+  },
+  {
+    q: "Can you build from my Figma designs?",
+    a: "Absolutely. I translate Figma designs into responsive, reusable components with Tailwind CSS, Material UI or Bootstrap, keeping spacing and typography faithful to the design.",
+  },
+  {
+    q: "How do you price projects?",
+    a: "It depends on scope. After a short discovery conversation I send a written scope and quote — fixed price for well-defined work, or an hourly/ongoing arrangement when requirements are still evolving.",
+  },
+  {
+    q: "Will I own the code?",
+    a: "Yes. All code is yours and can be delivered to a repository in your own GitHub account, with no lock-in.",
+  },
+  {
+    q: "Are you open to full-time remote roles?",
+    a: "Yes — I'm open to full-time or contract remote positions with software companies and startups, as well as freelance projects.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Navigation                                                          */
+/* ------------------------------------------------------------------ */
+
+export const NAV_LINKS = [
+  { label: "About", id: "about" },
+  { label: "Work", id: "work" },
+  { label: "Projects", id: "projects" },
+  { label: "Case Studies", id: "case-studies" },
+  { label: "Skills", id: "skills" },
+  { label: "Services", id: "services" },
+  { label: "Experience", id: "experience" },
+  { label: "FAQ", id: "faq" },
+];
