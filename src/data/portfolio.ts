@@ -46,6 +46,12 @@ export interface Project {
   liveLabel?: string;
   github?: string;
   featured?: boolean;
+  /** Languages the live site is published in — highlighted on cards. */
+  languages?: string[];
+  /** True when the site supports right-to-left (Arabic) layouts. */
+  rtl?: boolean;
+  /** True when prices can be shown in more than one currency. */
+  multiCurrency?: boolean;
   caseStudy?: CaseStudy;
 }
 
@@ -53,7 +59,9 @@ export interface Service {
   title: string;
   description: string;
   deliverables: string[];
-  icon: "layers" | "layout" | "server" | "dashboard" | "figma" | "gauge";
+  icon: "layers" | "layout" | "server" | "dashboard" | "figma" | "gauge" | "languages";
+  /** Shown as a wide, highlighted card at the top of the grid. */
+  highlight?: boolean;
 }
 
 export interface SkillGroup {
@@ -62,14 +70,30 @@ export interface SkillGroup {
   items: string[];
 }
 
+/** Month in "YYYY-MM" form, e.g. "2026-01". */
+type YearMonth = `${number}-${string}`;
+
+export interface ExperiencePosition {
+  title: string;
+  employmentType: string;
+  start: YearMonth;
+  end: YearMonth | "present";
+  workMode: "Remote" | "On-site" | "Hybrid";
+}
+
 export interface ExperienceItem {
-  period: string;
-  role: string;
-  org: string;
+  company: string;
+  title: string;
+  employmentType: string;
+  start: YearMonth;
+  /** Use "present" for a current role. */
+  end: YearMonth | "present";
   location: string;
-  summary: string;
-  highlights: string[];
+  workMode: "Remote" | "On-site" | "Hybrid";
+  responsibilities: string[];
   stack: string[];
+  /** Earlier or overlapping positions at the same company. */
+  progression?: ExperiencePosition[];
 }
 
 export interface Testimonial {
@@ -95,9 +119,9 @@ export const PROFILE = {
   role: "Full Stack Developer",
   location: "Pakistan",
   timezone: "PKT · UTC+5",
-  availability: "Open to remote roles & international projects",
+  availability: "Available for freelance projects",
   summary:
-    "I build modern, scalable, responsive web applications and digital experiences using modern frontend and backend technologies.",
+    "I build multilingual websites and web apps — including Arabic right-to-left layouts — with Next.js on the frontend and Laravel on the backend. One developer from database to UI, with working hours that overlap the Gulf and Europe.",
   about: [
     "I'm a full stack developer from Pakistan who enjoys turning ideas into products people can actually use. On the frontend I work with React, Next.js and TypeScript; on the backend I build with PHP, Laravel, MySQL and REST APIs.",
     "My focus is the part clients feel most: interfaces that are fast and easy to use, backends that are structured and maintainable, and code that the next developer can pick up without a headache.",
@@ -115,6 +139,31 @@ export const PROFILE = {
     twitter: "",
   },
 };
+
+/* ------------------------------------------------------------------ */
+/* Freelance settings — edit these in one place                        */
+/* ------------------------------------------------------------------ */
+
+export const FREELANCE = {
+  /**
+   * TODO: replace "TODO" with your real starting price, e.g. "500" or "1,000".
+   * Shown as "Projects typically start from $<value>" in Services and the FAQ.
+   */
+  startingPrice: "TODO",
+  /**
+   * Calendly (or similar) booking link for the "Book a 15-min call" button.
+   * Set VITE_CALENDLY_URL in .env / Vercel. The button is hidden while it is empty.
+   */
+  calendlyUrl: (import.meta.env.VITE_CALENDLY_URL as string | undefined)?.trim() || "",
+};
+
+export const PRICING_LINE = `Projects typically start from $${FREELANCE.startingPrice}.`;
+
+/**
+ * Testimonials stay hidden until this is true AND the TESTIMONIALS list below
+ * contains real, attributable reviews.
+ */
+export const SHOW_TESTIMONIALS = false;
 
 /* ------------------------------------------------------------------ */
 /* Projects                                                            */
@@ -147,10 +196,11 @@ export const PROJECTS: Project[] = [
     summary:
       "Bilingual (English / German) website for an automotive training, consulting and premium-events agency — cinematic video hero, service pages and an insights section.",
     image: "/projects/mprog.webp",
-    tech: ["Next.js", "React", "Tailwind CSS", "i18n (EN/DE)", "Vercel"],
+    tech: ["Next.js", "React", "Tailwind CSS", "i18n", "Vercel"],
     live: "https://mprog-website.vercel.app/",
     github: `${GH}/mprog-website`,
     featured: true,
+    languages: ["English", "German"],
   },
   {
     slug: "kapl",
@@ -161,9 +211,11 @@ export const PROJECTS: Project[] = [
     summary:
       "Official bilingual (Arabic / English) website for King Abdulaziz Public Library in Saudi Arabia — library services, cultural projects, a media centre and online e-services for researchers.",
     image: "/projects/kapl.webp",
-    tech: ["Angular", "Bootstrap", "Arabic / English", "E-Services"],
+    tech: ["Angular", "Bootstrap", "RTL", "E-Services"],
     live: "https://kapl.org.sa/en",
     featured: true,
+    languages: ["Arabic", "English"],
+    rtl: true,
   },
   {
     slug: "qhmc-pro",
@@ -188,9 +240,11 @@ export const PROJECTS: Project[] = [
     summary:
       "Car and van rental booking platform — pickup and return search with dates, fleet listings with daily pricing, subscriptions, corporate rates, account management and English / French with multi-currency.",
     image: "/projects/yeyo.webp",
-    tech: ["Tailwind CSS", "Bootstrap", "jQuery", "Leaflet Maps", "EN / FR"],
+    tech: ["Tailwind CSS", "Bootstrap", "jQuery", "Leaflet Maps"],
     live: "https://rental.yeyocar.com/",
     featured: true,
+    languages: ["English", "French"],
+    multiCurrency: true,
   },
   {
     slug: "ovatify",
@@ -354,35 +408,6 @@ export const PROJECTS: Project[] = [
     live: "https://react-store-eight-gamma.vercel.app",
     github: `${GH}/React-Store`,
   },
-  {
-    slug: "kitchen-case-study",
-    title: "Kitchen Case Study",
-    category: "Frontend",
-    summary:
-      "A design implementation focused on responsive layouts and seamless image integration.",
-    image: "/projects/kitchen.webp",
-    tech: ["React", "TypeScript", "Material UI", "Tailwind CSS"],
-    live: "https://case-study-tau-eight.vercel.app",
-    github: `${GH}/case_study`,
-  },
-  {
-    slug: "react-all-in-one",
-    title: "ReactAllInOne Case Study",
-    category: "Frontend",
-    summary: "A collection of React patterns and UI implementations in one project.",
-    tech: ["React", "TypeScript", "Tailwind CSS"],
-    github: `${GH}/ReactAllInOne-CaseStudy`,
-  },
-  {
-    slug: "todo-app",
-    title: "Todo App",
-    category: "Frontend",
-    summary: "A simple, effective task manager for organising daily work.",
-    image: "/projects/todo.webp",
-    tech: ["React", "JavaScript", "CSS"],
-    live: "https://todo-app-delta-gilt-46.vercel.app/",
-    github: `${GH}/Todo-App`,
-  },
 ];
 
 export const CASE_STUDIES = PROJECTS.filter((p) => p.caseStudy);
@@ -419,6 +444,14 @@ export const SKILL_GROUPS: SkillGroup[] = [
 /* ------------------------------------------------------------------ */
 
 export const SERVICES: Service[] = [
+  {
+    title: "Multilingual & RTL Websites",
+    description:
+      "Bilingual websites and web apps for Gulf and European audiences — Arabic right-to-left layouts, clean language switching and prices in more than one currency.",
+    deliverables: ["Arabic RTL layouts", "i18n & language switching", "Multi-currency pricing", "Bilingual content structure"],
+    icon: "languages",
+    highlight: true,
+  },
   {
     title: "Full Stack Web Applications",
     description:
@@ -464,37 +497,64 @@ export const SERVICES: Service[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Experience — edit with your employers, clients and dates            */
+/* Professional experience — as listed on LinkedIn (newest first)      */
 /* ------------------------------------------------------------------ */
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    period: "Current",
-    role: "Full Stack Developer",
-    org: "Freelance & client projects",
-    location: "Remote",
-    summary:
-      "Building web applications end to end with Laravel, PHP and MySQL on the backend and React on the frontend.",
-    highlights: [
-      "Built Ovatify, a Laravel 12 platform with AI-assisted track generation, a marketplace and Stripe payments.",
-      "Developed the company website for National Auto Parts Co. (NAPCO) with React, Vite and Tailwind CSS.",
-      "Built a PHP MVC travel blog with authentication, admin dashboard and comment moderation.",
+    company: "HabibiSoft",
+    title: "Frontend Developer",
+    employmentType: "Full-time",
+    start: "2026-01",
+    end: "present",
+    location: "Karachi, Sindh, Pakistan",
+    workMode: "Remote",
+    responsibilities: [
+      "Develop modern and responsive web applications using React.js and Next.js.",
+      "Build reusable and maintainable frontend components.",
+      "Integrate REST APIs and work with dynamic application data.",
+      "Fix UI, functionality, and frontend performance issues.",
+      "Collaborate on real-world web projects and implement responsive user interfaces.",
+      "Use AI-assisted development tools to improve development workflow, debugging, and productivity.",
     ],
-    stack: ["Laravel", "PHP", "MySQL", "React", "Tailwind CSS", "Stripe"],
+    stack: ["React.js", "Next.js", "REST APIs"],
   },
   {
-    period: "Earlier",
-    role: "Frontend Developer",
-    org: "Product & portfolio projects",
-    location: "Remote",
-    summary:
-      "Focused on React and TypeScript, building dashboards, storefronts and booking interfaces.",
-    highlights: [
-      "Built a dual-portal healthcare dashboard with React 19, Vite and Framer Motion.",
-      "Shipped a hotel booking app, an e-commerce storefront and an admin panel with data visualisation.",
-      "Implemented responsive designs with Tailwind CSS and Material UI.",
+    company: "FIDSOR",
+    title: "Senior Frontend Developer",
+    employmentType: "Full-time",
+    start: "2025-06",
+    end: "2025-10",
+    location: "Islamabad, Pakistan",
+    workMode: "On-site",
+    responsibilities: [
+      "Developed dynamic and responsive web applications using React.js and TypeScript.",
+      "Built reusable UI components.",
+      "Optimized frontend performance and ensured cross-browser compatibility.",
+      "Collaborated with design and backend teams to deliver seamless user experiences.",
     ],
-    stack: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Material UI"],
+    stack: ["React.js", "TypeScript", "Vite", "MUI", "Tailwind CSS", "JavaScript", "Bootstrap"],
+    progression: [
+      { title: "React Developer", employmentType: "Full-time", start: "2025-07", end: "2025-10", workMode: "On-site" },
+      { title: "Intern", employmentType: "Internship", start: "2025-05", end: "2025-06", workMode: "Remote" },
+    ],
+  },
+  {
+    company: "Hidaya Trust Pakistan",
+    title: "Web Developer",
+    employmentType: "Full-time",
+    start: "2025-02",
+    end: "2025-06",
+    location: "Jamshoro, Sindh, Pakistan",
+    workMode: "On-site",
+    responsibilities: [
+      "Developed and maintained web pages using HTML, CSS, and JavaScript.",
+      "Assisted with responsive website design and UI improvements.",
+      "Worked with PHP and MySQL for basic backend functionality and database operations.",
+      "Supported website testing, debugging, and maintenance.",
+      "Collaborated on web development tasks and improved practical coding skills.",
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
   },
 ];
 
@@ -545,6 +605,10 @@ export const FAQS: Faq[] = [
     a: "Yes. I work remotely and I'm based in Pakistan (UTC+5). Most work happens asynchronously, and I can schedule calls that overlap with UK, European, Gulf and US business hours.",
   },
   {
+    q: "Can you build an Arabic (RTL) or multilingual website?",
+    a: "Yes. I've worked on an Arabic / English site with right-to-left layouts, an English / German site, and an English / French booking platform with multi-currency pricing.",
+  },
+  {
     q: "Can you work on both frontend and backend?",
     a: "Yes. I build frontends with React, Next.js and TypeScript, and backends with PHP, Laravel, MySQL and REST APIs — so one developer can take a feature from database to UI.",
   },
@@ -554,7 +618,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "How do you price projects?",
-    a: "It depends on scope. After a short discovery conversation I send a written scope and quote — fixed price for well-defined work, or an hourly/ongoing arrangement when requirements are still evolving.",
+    a: `It depends on scope. After a short discovery conversation I send a written scope and quote — fixed price for well-defined work, or an hourly/ongoing arrangement when requirements are still evolving. ${PRICING_LINE}`,
   },
   {
     q: "Will I own the code?",

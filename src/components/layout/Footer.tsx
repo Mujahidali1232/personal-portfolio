@@ -52,7 +52,7 @@ export function Footer() {
               ))}
             </ul>
             <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Available for</p>
-            <p className="mt-3 text-sm text-foreground/80">Remote roles · Freelance · Contract</p>
+            <p className="mt-3 text-sm text-foreground/80">Freelance · Contract</p>
           </nav>
         </div>
 

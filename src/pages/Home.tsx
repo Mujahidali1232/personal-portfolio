@@ -16,9 +16,9 @@ import { scrollToTopInstant, useDocumentMeta } from "@/hooks/use-portfolio";
 
 export default function Home() {
   useDocumentMeta({
-    title: "Mujahid Ali — Full Stack Developer | React, Next.js & Laravel",
+    title: "Mujahid Ali — Freelance Next.js & Laravel Developer | Bilingual & Arabic RTL Websites",
     description:
-      "Mujahid Ali is a Full Stack Developer from Pakistan building modern, scalable, responsive web applications with React, Next.js, TypeScript, Laravel, PHP and MySQL. Open to remote roles and international projects.",
+      "Freelance full stack developer building bilingual web apps and websites for Gulf and European businesses — Arabic (RTL), English, German and French — with Next.js and Laravel.",
   });
 
   // Honour /#section links (e.g. arriving from a case study page).

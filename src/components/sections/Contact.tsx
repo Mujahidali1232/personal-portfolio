@@ -2,36 +2,89 @@ import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import emailjs from "emailjs-com";
-import { ArrowUpRight, Check, Copy, Loader2, Mail, MapPin } from "lucide-react";
+import { AlertCircle, ArrowUpRight, CalendarClock, Check, Copy, Loader2, Mail, MapPin } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
-import { PROFILE } from "@/data/portfolio";
+import { FREELANCE, PROFILE } from "@/data/portfolio";
 import { Reveal } from "@/components/common/Reveal";
-import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
-const TOPICS = ["Full stack app", "Frontend", "Backend / API", "Dashboard", "Full-time role", "Other"] as const;
+const TOPICS = ["Bilingual / RTL website", "Full stack app", "Website", "Dashboard", "Backend / API", "Other"] as const;
 
 const schema = z.object({
-  name: z.string().trim().min(2, "Please enter your name"),
+  name: z.string().trim().min(2, "Please enter your name").max(100, "That name is a little long"),
   email: z.string().trim().email("Please enter a valid email"),
   topic: z.enum(TOPICS),
-  message: z.string().trim().min(10, "Tell me a little more (at least 10 characters)"),
+  message: z
+    .string()
+    .trim()
+    .min(20, "Tell me a little more (at least 20 characters)")
+    .max(5000, "Please keep it under 5,000 characters"),
   company: z.string().max(0).optional(), // honeypot
 });
 type FormValues = z.infer<typeof schema>;
 
-const EMAILJS = {
-  service: import.meta.env.VITE_EMAILJS_SERVICE_ID as string | undefined,
-  template: import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string | undefined,
-  user: import.meta.env.VITE_EMAILJS_USER_ID as string | undefined,
-};
-const emailJsReady = Boolean(EMAILJS.service && EMAILJS.template && EMAILJS.user);
+/**
+ * Delivery: enquiries are emailed to FORM_RECIPIENT.
+ *
+ * - Default: FormSubmit (https://formsubmit.co) — no key needed. The very first
+ *   submission sends a one-time activation email to the recipient; after that
+ *   link is clicked, every enquiry is delivered. FormSubmit then also gives you a
+ *   random alias you can put in VITE_FORM_EMAIL to keep the address out of the code.
+ * - Optional: set VITE_FORM_KEY to a Web3Forms access key to use Web3Forms instead.
+ */
+const FORM_KEY = (import.meta.env.VITE_FORM_KEY as string | undefined)?.trim() || "";
+const FORM_RECIPIENT = (import.meta.env.VITE_FORM_EMAIL as string | undefined)?.trim() || PROFILE.email;
+
+interface Enquiry {
+  name: string;
+  email: string;
+  topic: string;
+  message: string;
+}
+
+async function sendEnquiry(v: Enquiry) {
+  const subject = `New enquiry: ${v.topic} — ${v.name}`;
+
+  const res = FORM_KEY
+    ? await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: FORM_KEY,
+          subject,
+          from_name: "Portfolio contact form",
+          name: v.name,
+          email: v.email,
+          topic: v.topic,
+          message: v.message,
+          botcheck: "",
+        }),
+      })
+    : await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(FORM_RECIPIENT)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: v.name,
+          email: v.email, // FormSubmit uses this as the reply-to address
+          topic: v.topic,
+          message: v.message,
+          _subject: subject,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+
+  const data = (await res.json().catch(() => null)) as { success?: boolean | string; message?: string } | null;
+  const ok = res.ok && (data?.success === true || data?.success === "true");
+  if (!ok) throw new Error(data?.message || `Request failed (${res.status})`);
+}
+
+type Status = "idle" | "submitting" | "success" | "error";
 
 export function Contact() {
-  const { toast } = useToast();
   const [copied, setCopied] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorMsg, setErrorMsg] = useState("");
 
   const {
     register,
@@ -39,10 +92,10 @@ export function Contact() {
     setValue,
     control,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", email: "", topic: "Full stack app", message: "", company: "" },
+    defaultValues: { name: "", email: "", topic: "Bilingual / RTL website", message: "", company: "" },
   });
   const topic = useWatch({ control, name: "topic" });
 
@@ -57,40 +110,21 @@ export function Contact() {
   };
 
   const onSubmit = async (values: FormValues) => {
-    if (values.company) return; // bot
+    if (values.company) return; // bot filled the honeypot
 
-    // Without EmailJS keys, fall back to the visitor's email client.
-    if (!emailJsReady) {
-      const subject = encodeURIComponent(`${values.topic} — enquiry from ${values.name}`);
-      const body = encodeURIComponent(`${values.message}\n\n— ${values.name} (${values.email})`);
-      window.location.assign(`mailto:${PROFILE.email}?subject=${subject}&body=${body}`);
-      return;
-    }
-
+    setStatus("submitting");
+    setErrorMsg("");
     try {
-      await emailjs.send(
-        EMAILJS.service!,
-        EMAILJS.template!,
-        {
-          from_name: values.name,
-          from_email: values.email,
-          reply_to: values.email,
-          topic: values.topic,
-          message: `[${values.topic}]\n\n${values.message}`,
-        },
-        EMAILJS.user!,
-      );
-      setSent(true);
+      await sendEnquiry({ name: values.name, email: values.email, topic: values.topic, message: values.message });
+      setStatus("success");
       reset();
-      toast({ title: "Message sent", description: "Thanks for reaching out — I'll reply as soon as I can." });
     } catch {
-      toast({
-        title: "Couldn't send your message",
-        description: `Please try again, or email me directly at ${PROFILE.email}.`,
-        variant: "destructive",
-      });
+      setErrorMsg("Something went wrong while sending your message. Please try again, or email me directly.");
+      setStatus("error");
     }
   };
+
+  const submitting = status === "submitting";
 
   return (
     <section id="contact" className="relative overflow-hidden border-t border-border py-24 md:py-32">
@@ -106,9 +140,19 @@ export function Contact() {
                 Have a project in mind? <span className="serif-accent">Let's talk.</span>
               </h2>
               <p className="mt-6 max-w-md text-pretty leading-relaxed text-muted-foreground">
-                Tell me about your product, your timeline and what you need. I'm open to freelance projects, contract work
-                and full-time remote roles.
+                Tell me about your business, your timeline and what you need — a new bilingual website, a web app, or
+                help with an existing one. I reply to every enquiry.
               </p>
+              {FREELANCE.calendlyUrl && (
+                <a
+                  href={FREELANCE.calendlyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary mt-8"
+                >
+                  <CalendarClock className="h-4 w-4" /> Book a 15-min call
+                </a>
+              )}
             </Reveal>
 
             <Reveal delay={0.1} className="mt-10 space-y-3">
@@ -143,7 +187,7 @@ export function Contact() {
               </a>
 
               <div className="flex items-center gap-3.5 px-5 pt-3 text-sm text-muted-foreground">
-                <MapPin className="h-4 w-4" />
+                <MapPin className="h-4 w-4 shrink-0" />
                 {PROFILE.location} · {PROFILE.timezone} · Working remotely worldwide
               </div>
             </Reveal>
@@ -151,86 +195,120 @@ export function Contact() {
 
           {/* Right — form */}
           <Reveal delay={0.08} className="lg:col-span-6 lg:col-start-7">
-            <form
-              onSubmit={handleSubmit(onSubmit)}
-              noValidate
-              className="panel relative space-y-6 p-6 sm:p-8"
-              aria-label="Contact form"
-            >
-              {sent && (
-                <div role="status" className="flex items-center gap-2 rounded-xl border border-royal/30 bg-royal/[0.08] px-4 py-3 text-sm text-foreground">
-                  <Check className="h-4 w-4 text-brand" /> Thanks! Your message has been sent.
-                </div>
-              )}
-
-              <fieldset>
-                <legend className="mb-3 text-[13px] text-muted-foreground">What can I help with?</legend>
-                <div className="flex flex-wrap gap-2">
-                  {TOPICS.map((t) => (
-                    <button
-                      key={t}
-                      type="button"
-                      aria-pressed={topic === t}
-                      onClick={() => setValue("topic", t, { shouldValidate: true })}
-                      className={cn(
-                        "rounded-full border px-3.5 py-1.5 text-[13px] transition-all duration-200",
-                        topic === t
-                          ? "border-primary bg-primary text-primary-foreground"
-                          : "border-border text-muted-foreground hover:border-royal/50 hover:text-foreground",
-                      )}
-                    >
-                      {t}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-
-              <div className="grid gap-6 sm:grid-cols-2">
-                <Field label="Your name" error={errors.name?.message} id="name">
-                  <input id="name" autoComplete="name" placeholder="Jane Smith" {...register("name")} className={inputCls(!!errors.name)} />
-                </Field>
-                <Field label="Email" error={errors.email?.message} id="email">
-                  <input
-                    id="email"
-                    type="email"
-                    autoComplete="email"
-                    placeholder="jane@company.com"
-                    {...register("email")}
-                    className={inputCls(!!errors.email)}
-                  />
-                </Field>
-              </div>
-
-              <Field label="Project details" error={errors.message?.message} id="message">
-                <textarea
-                  id="message"
-                  rows={5}
-                  placeholder="A short description of what you're building, your timeline and any links…"
-                  {...register("message")}
-                  className={cn(inputCls(!!errors.message), "h-auto resize-none py-3")}
-                />
-              </Field>
-
-              {/* Honeypot — hidden from humans */}
-              <input type="text" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" {...register("company")} />
-
-              <div className="flex flex-col-reverse items-start justify-between gap-4 sm:flex-row sm:items-center">
-                <p className="text-xs text-muted-foreground">
-                  {emailJsReady ? "Your message goes straight to my inbox." : "Opens your email app with the message ready to send."}
+            {status === "success" ? (
+              <div role="status" aria-live="polite" className="panel flex flex-col items-start p-6 sm:p-8">
+                <span className="grid h-11 w-11 place-items-center rounded-full border border-royal/40 bg-royal/[0.08]">
+                  <Check className="h-5 w-5 text-brand" />
+                </span>
+                <h3 className="display mt-5 text-2xl">Thanks — your message is on its way.</h3>
+                <p className="mt-3 text-pretty leading-relaxed text-muted-foreground">
+                  I'll get back to you by email soon. If it's urgent, you can also reach me on WhatsApp.
                 </p>
-                <button type="submit" disabled={isSubmitting} className="btn-primary w-full sm:w-auto">
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" /> Sending…
-                    </>
-                  ) : (
-                    <>
-                      Send message <ArrowUpRight className="h-4 w-4" />
-                    </>
-                  )}
+                <button type="button" onClick={() => setStatus("idle")} className="btn-ghost mt-6 h-10">
+                  Send another message
                 </button>
               </div>
-            </form>
+            ) : (
+              <form
+                onSubmit={handleSubmit(onSubmit)}
+                noValidate
+                aria-busy={submitting}
+                className="panel relative space-y-6 p-6 sm:p-8"
+                aria-label="Contact form"
+              >
+                {status === "error" && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 rounded-xl border border-destructive/30 bg-destructive/[0.06] px-4 py-3 text-sm text-foreground"
+                  >
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+                    <span>
+                      {errorMsg}{" "}
+                      <a href={`mailto:${PROFILE.email}`} className="font-medium underline underline-offset-2">
+                        {PROFILE.email}
+                      </a>
+                    </span>
+                  </div>
+                )}
+
+                <fieldset disabled={submitting}>
+                  <legend className="mb-3 text-[13px] text-muted-foreground">What can I help with?</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {TOPICS.map((t) => (
+                      <button
+                        key={t}
+                        type="button"
+                        aria-pressed={topic === t}
+                        onClick={() => setValue("topic", t, { shouldValidate: true })}
+                        className={cn(
+                          "rounded-full border px-3.5 py-1.5 text-[13px] transition-all duration-200",
+                          topic === t
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-border text-muted-foreground hover:border-royal/50 hover:text-foreground",
+                        )}
+                      >
+                        {t}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <fieldset disabled={submitting} className="space-y-6">
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <Field label="Your name" error={errors.name?.message} id="name">
+                      <input
+                        id="name"
+                        autoComplete="name"
+                        placeholder="Your full name"
+                        aria-invalid={!!errors.name}
+                        {...register("name")}
+                        className={inputCls(!!errors.name)}
+                      />
+                    </Field>
+                    <Field label="Email" error={errors.email?.message} id="email">
+                      <input
+                        id="email"
+                        type="email"
+                        autoComplete="email"
+                        placeholder="you@company.com"
+                        aria-invalid={!!errors.email}
+                        {...register("email")}
+                        className={inputCls(!!errors.email)}
+                      />
+                    </Field>
+                  </div>
+
+                  <Field label="Project details" error={errors.message?.message} id="message">
+                    <textarea
+                      id="message"
+                      rows={5}
+                      placeholder="What are you building, which languages do you need, your timeline and any links…"
+                      aria-invalid={!!errors.message}
+                      {...register("message")}
+                      className={cn(inputCls(!!errors.message), "h-auto resize-none py-3")}
+                    />
+                  </Field>
+                </fieldset>
+
+                {/* Honeypot — hidden from humans */}
+                <input type="text" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" {...register("company")} />
+
+                <div className="flex flex-col-reverse items-start justify-between gap-4 sm:flex-row sm:items-center">
+                  <p className="text-xs text-muted-foreground">Your message goes straight to my inbox.</p>
+                  <button type="submit" disabled={submitting} className="btn-primary w-full disabled:opacity-70 sm:w-auto">
+                    {submitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" /> Sending…
+                      </>
+                    ) : (
+                      <>
+                        Send message <ArrowUpRight className="h-4 w-4" />
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            )}
           </Reveal>
         </div>
       </div>
@@ -240,7 +318,7 @@ export function Contact() {
 
 const inputCls = (invalid: boolean) =>
   cn(
-    "h-12 w-full rounded-xl border bg-background px-4 text-[15px] text-foreground placeholder:text-muted-foreground/60 transition-colors focus:outline-none focus:ring-2 focus:ring-brand/30",
+    "h-12 w-full rounded-xl border bg-background px-4 text-[15px] text-foreground placeholder:text-muted-foreground/60 transition-colors focus:outline-none focus:ring-2 focus:ring-brand/30 disabled:opacity-60",
     invalid ? "border-destructive/60 focus:border-destructive" : "border-border hover:border-royal/50 focus:border-royal/60",
   );
 

@@ -6,21 +6,28 @@ import { Link } from "wouter";
 import { PROJECTS, type Project } from "@/data/portfolio";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { ProjectCover } from "@/components/common/ProjectCover";
+import { LanguageBadge } from "@/components/common/LanguageBadge";
 import { handleSpotlight } from "@/hooks/use-portfolio";
 import { cn } from "@/lib/utils";
 
 const FILTERS = ["All", "Client Work", "Full Stack", "Frontend", "Dashboard"] as const;
 type Filter = (typeof FILTERS)[number];
 
+// Client work first, then the remaining categories in filter order (stable within each group).
+const ORDERED = [...PROJECTS].sort(
+  (a, b) => FILTERS.indexOf(a.category) - FILTERS.indexOf(b.category),
+);
+
 export function Work() {
   const [filter, setFilter] = useState<Filter>("All");
 
   const visible = useMemo(() => {
-    if (filter === "All") return PROJECTS;
-    return PROJECTS.filter((p) => p.category === filter);
+    if (filter === "All") return ORDERED;
+    return ORDERED.filter((p) => p.category === filter);
   }, [filter]);
 
-  const count = (f: Filter) => (f === "All" ? PROJECTS.length : PROJECTS.filter((p) => p.category === f).length);
+  // Counts are derived from the same list, so they always match what's shown.
+  const count = (f: Filter) => (f === "All" ? ORDERED.length : ORDERED.filter((p) => p.category === f).length);
 
   return (
     <section id="projects" className="border-t border-border bg-surface pb-16 pt-24 md:pt-32">
@@ -116,6 +123,7 @@ function ProjectCard({ project }: { project: Project }) {
           </h3>
           <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
         </div>
+        <LanguageBadge project={project} className="mt-3 self-start px-2.5 py-1 text-[12px]" />
         <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{project.summary}</p>
 
         <ul className="mt-5 flex flex-wrap gap-1.5">

@@ -5,6 +5,7 @@ import { PROJECTS, type Project } from "@/data/portfolio";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { ProjectCover } from "@/components/common/ProjectCover";
 import { Reveal } from "@/components/common/Reveal";
+import { LanguageBadge } from "@/components/common/LanguageBadge";
 import { cn } from "@/lib/utils";
 
 const FEATURED = PROJECTS.filter((p) => p.featured);
@@ -30,7 +31,7 @@ export function FeaturedWork() {
               Featured <span className="serif-accent">projects</span>
             </>
           }
-          description="Production websites and platforms built for clients across energy, healthcare, culture, automotive and mobility — plus my own full stack products."
+          description="Production websites and platforms for clients across energy, healthcare, culture, automotive and mobility — including Arabic / English, English / German and English / French sites."
         />
 
         <ol className="space-y-6 md:space-y-8">
@@ -97,6 +98,8 @@ function FeaturedCard({ project, index }: { project: Project; index: number }) {
         {project.client && project.client !== project.title && (
           <p className="mt-2 text-[15px] text-foreground/80">{project.client}</p>
         )}
+
+        <LanguageBadge project={project} className="mt-5" />
 
         <p className="mt-5 text-pretty text-[15px] leading-relaxed text-muted-foreground">{project.summary}</p>
 

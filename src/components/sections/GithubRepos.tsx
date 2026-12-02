@@ -96,9 +96,7 @@ function RepoCard({ repo }: { repo: Repo }) {
       </div>
       )}
 
-      <p className={repo.description ? "mt-2 line-clamp-4 text-sm leading-relaxed text-muted-foreground" : "mt-2 text-sm italic text-muted-foreground"}>
-        {repo.description?.trim() || "No description provided on GitHub."}
-      </p>
+      <p className="mt-2 line-clamp-4 text-sm leading-relaxed text-muted-foreground">{repo.description}</p>
 
       <dl className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-6 text-[12.5px] text-muted-foreground">
         {repo.language && (

@@ -1,9 +1,12 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  readonly VITE_EMAILJS_SERVICE_ID: string
-  readonly VITE_EMAILJS_TEMPLATE_ID: string
-  readonly VITE_EMAILJS_USER_ID: string
+  /** Web3Forms access key for the contact form. */
+  readonly VITE_FORM_KEY?: string
+  /** Where enquiries are delivered (FormSubmit). Defaults to PROFILE.email. */
+  readonly VITE_FORM_EMAIL?: string
+  /** Calendly booking link for the "Book a 15-min call" button. */
+  readonly VITE_CALENDLY_URL?: string
 }
 
 interface ImportMeta {

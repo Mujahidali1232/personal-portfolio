@@ -40,8 +40,30 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const normUrl = (u: string) => u.trim().toLowerCase().replace(/\/+$/, "");
 const repoFromUrl = (u?: string) => u?.match(/github\.com\/[^/]+\/([^/?#]+)/i)?.[1];
 
-/** Not a project: the profile README repository. */
-const EXCLUDED_REPOS = [GITHUB_USER];
+/**
+ * Never shown: the profile README repo, the old portfolio, and projects that
+ * were deliberately removed from the portfolio.
+ */
+const EXCLUDED_REPOS = [
+  GITHUB_USER,
+  "portfolio-mujahid",
+  "Todo-App",
+  "case_study",
+  "ReactAllInOne-CaseStudy",
+];
+
+/**
+ * Optional descriptions for repos that have none on GitHub. Repos without a
+ * description (here or on GitHub) are hidden. Example:
+ *   "auv-rion-technologies-website": "Company website built with Next.js …",
+ */
+const DESCRIPTION_OVERRIDES: Record<string, string> = {};
+
+/** GitHub description, or your override from DESCRIPTION_OVERRIDES. */
+export function withDescription(repo: Repo): Repo {
+  const description = repo.description?.trim() || DESCRIPTION_OVERRIDES[repo.name]?.trim() || null;
+  return { ...repo, description };
+}
 
 const shownNames = new Set<string>([
   ...EXCLUDED_REPOS.map(norm),
@@ -53,10 +75,12 @@ export function isAlreadyShown(repo: Pick<Repo, "name" | "homepage">) {
   return shownNames.has(norm(repo.name)) || (repo.homepage ? shownHomepages.has(normUrl(repo.homepage)) : false);
 }
 
-/** Missing repos only, de-duplicated and newest first. */
+/** Missing repos only, with a description, de-duplicated and newest first. */
 export function selectMissingRepos(repos: Repo[]) {
   const seen = new Set<string>();
   return repos
+    .map(withDescription)
+    .filter((r) => Boolean(r.description))
     .filter((r) => !isAlreadyShown(r))
     .filter((r) => (seen.has(norm(r.name)) ? false : (seen.add(norm(r.name)), true)))
     .sort((a, b) => Date.parse(b.pushedAt) - Date.parse(a.pushedAt));

@@ -1,13 +1,16 @@
-import { TESTIMONIALS } from "@/data/portfolio";
+import { SHOW_TESTIMONIALS, TESTIMONIALS } from "@/data/portfolio";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Reveal } from "@/components/common/Reveal";
 
 /**
- * Renders only when genuine testimonials exist in `TESTIMONIALS`.
- * Add real, attributable reviews (e.g. from Upwork, LinkedIn or clients) there.
+ * "What clients say" — hidden by default.
+ *
+ * Renders only when `SHOW_TESTIMONIALS` is true AND `TESTIMONIALS` contains
+ * genuine, attributable reviews (e.g. from Upwork, LinkedIn or a client email
+ * you have permission to quote). Both live in src/data/portfolio.ts.
  */
 export function Testimonials() {
-  if (TESTIMONIALS.length === 0) return null;
+  if (!SHOW_TESTIMONIALS || TESTIMONIALS.length === 0) return null;
 
   return (
     <section id="testimonials" className="py-24 md:py-32">

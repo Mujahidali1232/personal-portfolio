@@ -16,7 +16,7 @@ export default defineConfig({
         manualChunks: {
           react: ["react", "react-dom", "wouter"],
           motion: ["framer-motion"],
-          forms: ["react-hook-form", "@hookform/resolvers", "zod", "emailjs-com"],
+          forms: ["react-hook-form", "@hookform/resolvers", "zod"],
         },
       },
     },

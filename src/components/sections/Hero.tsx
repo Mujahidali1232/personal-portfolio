@@ -7,11 +7,13 @@ import { TechIcon } from "@/components/common/TechIcon";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const HEADLINE: { text: string; serif?: boolean }[] = [
-  { text: "Designing & building" },
-  { text: "fast, scalable" },
-  { text: "web products", serif: true },
-  { text: "for teams worldwide." },
+// Reads: "Bilingual web apps & websites for Gulf and European businesses — built with Next.js & Laravel."
+const HEADLINE: { text: string; serif?: boolean; small?: boolean }[] = [
+  { text: "Bilingual web apps" },
+  { text: "& websites for" },
+  { text: "Gulf and European", serif: true },
+  { text: "businesses" },
+  { text: "— built with Next.js & Laravel.", small: true },
 ];
 
 const STATS = [
@@ -59,9 +61,12 @@ export function Hero() {
               {PROFILE.name} — {PROFILE.role}
             </motion.p>
 
-            <h1 className="display mt-5 text-[2.65rem] leading-[1.02] sm:text-6xl lg:text-[3.6rem] xl:text-[4rem]">
+            <h1 className="display mt-5 text-[2.4rem] leading-[1.04] sm:text-[3.4rem] lg:text-[3.4rem] xl:text-[3.85rem]">
               {HEADLINE.map((line, i) => (
-                <span key={line.text} className="block overflow-hidden pb-[0.06em]">
+                <span
+                  key={line.text}
+                  className={line.small ? "mt-3 block overflow-hidden pb-[0.06em] text-[0.5em] leading-snug text-muted-foreground" : "block overflow-hidden pb-[0.06em]"}
+                >
                   <motion.span
                     className={line.serif ? "serif-accent inline-block pr-2 text-[1.08em]" : "inline-block"}
                     initial={reduce ? false : { y: "105%" }}
@@ -75,8 +80,7 @@ export function Hero() {
             </h1>
 
             <motion.p {...fade(0.5)} className="mt-7 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-              {PROFILE.summary} Frontend in <span className="text-foreground">React, Next.js & TypeScript</span>; backend in{" "}
-              <span className="text-foreground">PHP, Laravel & MySQL</span>.
+              {PROFILE.summary}
             </motion.p>
 
             <motion.div {...fade(0.6)} className="mt-9 flex flex-wrap items-center gap-3">

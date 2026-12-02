@@ -25,4 +25,11 @@ module.exports = {
     '@typescript-eslint/no-explicit-any': ['warn'],
     'no-console': ['warn'],
   },
+  overrides: [
+    {
+      // shadcn/ui primitives export variants/helpers next to components by design.
+      files: ['src/components/ui/**/*.tsx'],
+      rules: { 'react-refresh/only-export-components': 'off' },
+    },
+  ],
 }
