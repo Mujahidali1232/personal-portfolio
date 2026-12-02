@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { CalendarDays, Check, MapPin } from "lucide-react";
 import { EXPERIENCE, type ExperienceItem, type ExperiencePosition } from "@/data/portfolio";
@@ -115,22 +115,15 @@ function TimelineItem({ job, latest }: { job: ExperienceItem; latest: boolean })
             <p className="mt-1.5 text-[16px] font-medium text-brand">{job.company}</p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-1.5 sm:justify-end">
-            {job.end === "present" && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/25 bg-emerald-500/[0.08] px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-wider text-emerald-700">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping2 rounded-full bg-emerald-500 opacity-70" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                </span>
-                Currently Working
-              </span>
-            )}
+            {job.end === "present" && <Badge tone="success">Currently Working</Badge>}
             <Badge>{job.employmentType}</Badge>
             <Badge tone="royal">{job.workMode}</Badge>
           </div>
         </header>
 
         <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-b border-border pb-5 text-[13.5px] text-muted-foreground">
-          <div className="flex items-center gap-2">
+          {/* On desktop the dates are already shown in the timeline column. */}
+          <div className="flex items-center gap-2 lg:hidden">
             <dt className="sr-only">Dates</dt>
             <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden />
             <dd>
@@ -140,9 +133,7 @@ function TimelineItem({ job, latest }: { job: ExperienceItem; latest: boolean })
           <div className="flex items-center gap-2">
             <dt className="sr-only">Location</dt>
             <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />
-            <dd>
-              {job.location} ({job.workMode})
-            </dd>
+            <dd>{job.location}</dd>
           </div>
         </dl>
 
@@ -197,14 +188,26 @@ function Progression({ company, positions }: { company: string; positions: Exper
   );
 }
 
-function Badge({ children, tone = "neutral" }: { children: React.ReactNode; tone?: "neutral" | "royal" }) {
+const BADGE_TONES = {
+  neutral: "border-border bg-background text-foreground",
+  royal: "border-royal/30 bg-royal/[0.08] text-brand",
+  success: "border-emerald-600/25 bg-emerald-500/[0.08] text-emerald-700",
+} as const;
+
+function Badge({ children, tone = "neutral" }: { children: ReactNode; tone?: keyof typeof BADGE_TONES }) {
   return (
     <span
       className={cn(
-        "rounded-full border px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-wider",
-        tone === "royal" ? "border-royal/30 bg-royal/[0.08] text-brand" : "border-border bg-background text-foreground",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-wider",
+        BADGE_TONES[tone],
       )}
     >
+      {tone === "success" && (
+        <span aria-hidden className="relative flex h-1.5 w-1.5">
+          <span className="absolute inline-flex h-full w-full animate-ping2 rounded-full bg-emerald-500 opacity-70" />
+          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+        </span>
+      )}
       {children}
     </span>
   );

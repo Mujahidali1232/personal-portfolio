@@ -11,6 +11,17 @@
 
 export const SITE_URL = "https://personal-portfolio-qz1e.vercel.app";
 
+/**
+ * Home page title & description. Keep the static copies in index.html
+ * (<title>, description, og:* and twitter:* tags) identical to these, since
+ * crawlers read index.html before any JavaScript runs.
+ */
+export const SEO = {
+  title: "Mujahid Ali — Freelance Next.js & Laravel Developer | Bilingual & Arabic RTL Websites",
+  description:
+    "Freelance full stack developer building bilingual web apps and websites for Gulf and European businesses — Arabic (RTL), English, German and French — with Next.js and Laravel.",
+};
+
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
 /* ------------------------------------------------------------------ */
@@ -211,7 +222,7 @@ export const PROJECTS: Project[] = [
     summary:
       "Official bilingual (Arabic / English) website for King Abdulaziz Public Library in Saudi Arabia — library services, cultural projects, a media centre and online e-services for researchers.",
     image: "/projects/kapl.webp",
-    tech: ["Angular", "Bootstrap", "RTL", "E-Services"],
+    tech: ["Angular", "Bootstrap", "E-Services"],
     live: "https://kapl.org.sa/en",
     featured: true,
     languages: ["Arabic", "English"],

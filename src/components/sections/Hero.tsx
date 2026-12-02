@@ -61,7 +61,7 @@ export function Hero() {
               {PROFILE.name} — {PROFILE.role}
             </motion.p>
 
-            <h1 className="display mt-5 text-[2.4rem] leading-[1.04] sm:text-[3.4rem] lg:text-[3.4rem] xl:text-[3.85rem]">
+            <h1 className="display mt-5 text-[2.4rem] leading-[1.04] sm:text-[3.4rem] xl:text-[3.85rem]">
               {HEADLINE.map((line, i) => (
                 <span
                   key={line.text}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -45,34 +45,21 @@ interface Enquiry {
 async function sendEnquiry(v: Enquiry) {
   const subject = `New enquiry: ${v.topic} — ${v.name}`;
 
-  const res = FORM_KEY
-    ? await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: FORM_KEY,
-          subject,
-          from_name: "Portfolio contact form",
-          name: v.name,
-          email: v.email,
-          topic: v.topic,
-          message: v.message,
-          botcheck: "",
-        }),
-      })
-    : await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(FORM_RECIPIENT)}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: v.name,
-          email: v.email, // FormSubmit uses this as the reply-to address
-          topic: v.topic,
-          message: v.message,
-          _subject: subject,
-          _template: "table",
-          _captcha: "false",
-        }),
-      });
+  const fields = { name: v.name, email: v.email, topic: v.topic, message: v.message };
+
+  // FormSubmit uses `email` as the reply-to address; Web3Forms does the same.
+  const [url, payload] = FORM_KEY
+    ? ["https://api.web3forms.com/submit", { ...fields, access_key: FORM_KEY, subject, from_name: "Portfolio contact form", botcheck: "" }]
+    : [
+        `https://formsubmit.co/ajax/${encodeURIComponent(FORM_RECIPIENT)}`,
+        { ...fields, _subject: subject, _template: "table", _captcha: "false" },
+      ];
+
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(payload),
+  });
 
   const data = (await res.json().catch(() => null)) as { success?: boolean | string; message?: string } | null;
   const ok = res.ok && (data?.success === true || data?.success === "true");
@@ -115,7 +102,8 @@ export function Contact() {
     setStatus("submitting");
     setErrorMsg("");
     try {
-      await sendEnquiry({ name: values.name, email: values.email, topic: values.topic, message: values.message });
+      const { name, email, topic, message } = values;
+      await sendEnquiry({ name, email, topic, message });
       setStatus("success");
       reset();
     } catch {
@@ -322,7 +310,7 @@ const inputCls = (invalid: boolean) =>
     invalid ? "border-destructive/60 focus:border-destructive" : "border-border hover:border-royal/50 focus:border-royal/60",
   );
 
-function Field({ label, error, id, children }: { label: string; error?: string; id: string; children: React.ReactNode }) {
+function Field({ label, error, id, children }: { label: string; error?: string; id: string; children: ReactNode }) {
   return (
     <div>
       <label htmlFor={id} className="mb-2 block text-[13px] text-muted-foreground">

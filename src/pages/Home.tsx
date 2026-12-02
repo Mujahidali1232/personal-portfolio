@@ -13,13 +13,10 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { Faq } from "@/components/sections/Faq";
 import { Contact } from "@/components/sections/Contact";
 import { scrollToTopInstant, useDocumentMeta } from "@/hooks/use-portfolio";
+import { SEO } from "@/data/portfolio";
 
 export default function Home() {
-  useDocumentMeta({
-    title: "Mujahid Ali — Freelance Next.js & Laravel Developer | Bilingual & Arabic RTL Websites",
-    description:
-      "Freelance full stack developer building bilingual web apps and websites for Gulf and European businesses — Arabic (RTL), English, German and French — with Next.js and Laravel.",
-  });
+  useDocumentMeta(SEO);
 
   // Honour /#section links (e.g. arriving from a case study page).
   useEffect(() => {

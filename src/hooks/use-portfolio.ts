@@ -1,4 +1,5 @@
 import { useEffect, useState, type MouseEvent } from "react";
+import { SITE_URL } from "@/data/portfolio";
 
 /** Updates CSS vars so `.spotlight` cards light up under the cursor. */
 export function handleSpotlight(e: MouseEvent<HTMLElement>) {
@@ -52,7 +53,7 @@ interface MetaOptions {
   image?: string;
 }
 
-const SITE = "https://personal-portfolio-qz1e.vercel.app";
+const SITE = SITE_URL;
 
 function setMeta(attr: "name" | "property", key: string, value: string) {
   let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
