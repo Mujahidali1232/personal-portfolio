@@ -65,7 +65,7 @@ export function ChatWidget() {
           >
             <div className="flex items-center gap-3 border-b border-white/[0.07] bg-gradient-to-r from-royal/20 to-transparent p-4 rtl:bg-gradient-to-l">
               <div className="relative">
-                <img src="/mujahid.webp" alt="" className="h-10 w-10 rounded-full object-cover object-top" />
+                <img src="/mujahid-cutout.webp" alt="" className="h-10 w-10 rounded-full bg-gradient-to-br from-[hsl(184,45%,40%)] to-[hsl(200,40%,18%)] object-cover object-top" />
                 <span className="absolute bottom-0 end-0 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-[hsl(222,24%,7%)]" />
               </div>
               <div className="min-w-0 flex-1">

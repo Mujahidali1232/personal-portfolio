@@ -9,7 +9,7 @@ import { Tilt } from "./Tilt";
  * background and sits straight on the teal backdrop; otherwise the white
  * studio background is blended into the backdrop with `multiply`.
  */
-const PORTRAIT = { src: "/mujahid.jpeg", cutout: false };
+const PORTRAIT = { src: "/mujahid-cutout.webp", cutout: true };
 
 const CHIPS = [
   { label: "Next.js", Icon: SiNextdotjs, pos: "-start-6 top-10", z: 90, delay: 0 },

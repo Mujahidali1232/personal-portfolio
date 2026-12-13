@@ -53,9 +53,9 @@ export function About() {
 
               <Reveal delay={0.05}>
                 <figure className="glow-card mt-10 overflow-hidden p-2">
-                  <div className="relative aspect-[4/4] overflow-hidden rounded-xl">
+                  <div className="relative aspect-[4/4] overflow-hidden rounded-xl bg-[radial-gradient(circle_at_50%_35%,hsl(184,45%,38%),hsl(200,40%,16%)_60%,hsl(220,30%,7%))]">
                     <img
-                      src="/mujahid.webp"
+                      src="/mujahid-cutout.webp"
                       alt={`Portrait of ${PROFILE.name}`}
                       width={800}
                       height={800}
