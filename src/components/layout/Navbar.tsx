@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import { useLocation } from "wouter";
 import { PROFILE } from "@/data/portfolio";
 import { useActiveSection, useScrolled } from "@/hooks/use-portfolio";
@@ -12,6 +13,11 @@ const DESKTOP_IDS = ["about", "projects", "case-studies", "services", "experienc
 const MOBILE_IDS = ["home", "about", "case-studies", "projects", "skills", "services", "experience", "process", "faq", "contact"] as const;
 const SECTION_IDS = ["home", ...DESKTOP_IDS, "github", "tech-stack", "why", "what-i-build", "skills", "process", "contact"];
 const NO_IDS: string[] = [];
+
+/** "Hire Me" opens a WhatsApp chat with a ready-made first message. */
+const HIRE_URL = `https://wa.me/${PROFILE.whatsapp}?text=${encodeURIComponent(
+  "Hi Mujahid, I found your portfolio and would like to hire you for a project.",
+)}`;
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -92,9 +98,14 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2.5">
-            <SectionLink to="contact" className="btn-primary hidden h-10 px-5 text-[14px] sm:inline-flex">
-              {t("nav.hire")}
-            </SectionLink>
+            <a
+              href={HIRE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary hidden h-10 px-5 text-[14px] sm:inline-flex"
+            >
+              <SiWhatsapp className="h-4 w-4" /> {t("nav.hire")}
+            </a>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
@@ -150,9 +161,15 @@ export function Navbar() {
                 ))}
               </ul>
               <div className="mt-6 space-y-4 border-t border-white/10 pt-6">
-                <SectionLink to="contact" onClick={() => setOpen(false)} className="btn-primary w-full">
-                  {t("nav.hire")}
-                </SectionLink>
+                <a
+                  href={HIRE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="btn-primary w-full"
+                >
+                  <SiWhatsapp className="h-4 w-4" /> {t("nav.hire")}
+                </a>
               </div>
             </motion.aside>
           </>
