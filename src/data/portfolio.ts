@@ -647,7 +647,6 @@ export const FAQS: Faq[] = [
 
 export const NAV_LINKS = [
   { label: "About", id: "about" },
-  { label: "Work", id: "work" },
   { label: "Projects", id: "projects" },
   { label: "Case Studies", id: "case-studies" },
   { label: "Skills", id: "skills" },

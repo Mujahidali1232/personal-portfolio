@@ -9,6 +9,15 @@ import { ProjectCover } from "@/components/common/ProjectCover";
 import { LanguageBadge } from "@/components/common/LanguageBadge";
 import { handleSpotlight } from "@/hooks/use-portfolio";
 import { cn } from "@/lib/utils";
+import { useLang } from "@/i18n";
+
+const FILTER_AR: Record<string, string> = {
+  All: "الكل",
+  "Client Work": "أعمال العملاء",
+  "Full Stack": "متكامل",
+  Frontend: "واجهات أمامية",
+  Dashboard: "لوحات تحكم",
+};
 
 const FILTERS = ["All", "Client Work", "Full Stack", "Frontend", "Dashboard"] as const;
 type Filter = (typeof FILTERS)[number];
@@ -20,6 +29,7 @@ const ORDERED = [...PROJECTS].sort(
 
 export function Work() {
   const [filter, setFilter] = useState<Filter>("All");
+  const { lang } = useLang();
 
   const visible = useMemo(() => {
     if (filter === "All") return ORDERED;
@@ -30,13 +40,14 @@ export function Work() {
   const count = (f: Filter) => (f === "All" ? ORDERED.length : ORDERED.filter((p) => p.category === f).length);
 
   return (
-    <section id="projects" className="border-t border-border bg-surface pb-16 pt-24 md:pt-32">
+    <section id="projects" className="border-t border-white/[0.06] pb-16 pt-24 md:pt-32">
       <div className="container">
         <SectionHeading
-          eyebrow="Archive"
+          ar={{ eyebrow: "المحفظة الكاملة", title: <>المشاريع <span className="serif-accent">المنشورة</span></>, description: "كل ما بنيته — مواقع عملاء ومنصات متكاملة ولوحات تحكم، مع روابط مباشرة والكود المصدري." }}
+          eyebrow="Complete portfolio"
           title={
             <>
-              All <span className="serif-accent">projects</span>
+              Live <span className="serif-accent">projects</span>
             </>
           }
           description="Everything I've built — client websites, full stack platforms, dashboards and frontends, with live demos and source code where available."
@@ -62,7 +73,7 @@ export function Work() {
                   transition={{ type: "spring", stiffness: 400, damping: 34 }}
                 />
               )}
-              {f}
+              {lang === "ar" ? FILTER_AR[f] : f}
               <span className={cn("ml-1.5 font-mono text-[10.5px]", filter === f ? "opacity-60" : "opacity-50")}>
                 {count(f)}
               </span>
@@ -97,7 +108,7 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <article
       onMouseMove={handleSpotlight}
-      className="spotlight panel group flex h-full flex-col overflow-hidden p-2 transition-colors duration-500 hover:border-royal/50"
+      className="spotlight glow-card group flex h-full flex-col overflow-hidden p-2"
     >
       <div className="relative overflow-hidden rounded-[12px] border border-border">
         <ProjectCover
@@ -105,7 +116,7 @@ function ProjectCard({ project }: { project: Project }) {
           className="aspect-[16/10]"
           imgClassName="transition-transform [transition-duration:900ms] ease-out group-hover:scale-[1.04]"
         />
-        <span className="absolute left-3 top-3 rounded-full border border-border bg-card/90 px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-wider text-foreground shadow-sm backdrop-blur">
+        <span className="absolute start-3 top-3 rounded-full border border-white/10 bg-black/50 px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-wider text-foreground shadow-sm backdrop-blur">
           {project.category}
         </span>
       </div>

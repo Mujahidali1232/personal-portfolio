@@ -1,71 +1,66 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { CASE_STUDIES } from "@/data/portfolio";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { ProjectCover } from "@/components/common/ProjectCover";
 import { Reveal } from "@/components/common/Reveal";
+import { handleSpotlight } from "@/hooks/use-portfolio";
+import { useLang } from "@/i18n";
 
 export function CaseStudies() {
+  const { lang } = useLang();
   return (
     <section id="case-studies" className="py-24 md:py-32">
       <div className="container">
         <SectionHeading
-          eyebrow="Case studies"
+          ar={{ eyebrow: "دراسات حالة العملاء", title: <>أعمال <span className="serif-accent">مختارة</span></>, description: "منصات حقيقية بنيتها — التحدي، والنهج، والنتيجة." }}
+          eyebrow="Client case studies"
           title={
             <>
-              The thinking <span className="serif-accent">behind the build</span>
+              Selected <span className="serif-accent">work</span>
             </>
           }
-          description="A closer look at selected projects — the problem, the approach, the key features and what was delivered."
+          description="Production platforms I have built — the challenge, the approach, and the outcome."
         />
 
-        <ol className="border-t border-border">
+        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {CASE_STUDIES.map((p, i) => (
-            <Reveal as="li" key={p.slug} delay={i * 0.05}>
+            <Reveal as="li" key={p.slug} delay={i * 0.06}>
               <Link
                 href={`/work/${p.slug}`}
-                className="group grid gap-6 border-b border-border py-8 transition-colors md:grid-cols-12 md:items-center md:gap-8 md:py-10"
+                onMouseMove={handleSpotlight}
+                className="spotlight glow-card group flex h-full flex-col overflow-hidden"
               >
-                <span className="font-mono text-xs text-muted-foreground md:col-span-1">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-
-                <div className="md:col-span-6">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                    {p.caseStudy!.type}
+                <div className="relative overflow-hidden border-b border-white/[0.07]">
+                  <ProjectCover
+                    project={p}
+                    className="aspect-[16/10]"
+                    imgClassName="transition-transform [transition-duration:900ms] ease-out group-hover:scale-[1.05]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">{p.caseStudy!.type}</p>
+                  <h3 className="mt-3 font-heading text-xl font-bold leading-snug text-foreground">{p.title}</h3>
+                  <p className="mt-3 line-clamp-3 text-pretty text-sm leading-relaxed text-muted-foreground">
+                    {p.caseStudy!.overview || p.summary}
                   </p>
-                  <h3 className="display mt-3 text-2xl transition-colors sm:text-3xl">
-                    {p.title}
-                  </h3>
-                  <p className="mt-3 max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
-                    {p.caseStudy!.challenge.split(". ")[0]}.
-                  </p>
-                  <div className="mt-5 flex flex-wrap items-center gap-1.5">
+                  <div className="mt-5 flex flex-wrap gap-1.5">
                     {p.tech.slice(0, 4).map((t) => (
                       <span key={t} className="chip">
                         {t}
                       </span>
                     ))}
                   </div>
-                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
-                    Read case study
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-foreground transition-colors group-hover:text-brand">
+                    {lang === "ar" ? "اقرأ دراسة الحالة" : "Read case study"}
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                   </span>
-                </div>
-
-                <div className="md:col-span-5">
-                  <div className="overflow-hidden rounded-xl border border-border p-1.5 transition-colors duration-500 group-hover:border-royal/50">
-                    <ProjectCover
-                      project={p}
-                      className="aspect-[16/10] rounded-lg"
-                      imgClassName="transition-transform [transition-duration:900ms] ease-out group-hover:scale-[1.04]"
-                    />
-                  </div>
                 </div>
               </Link>
             </Reveal>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );

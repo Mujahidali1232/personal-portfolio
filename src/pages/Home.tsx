@@ -2,9 +2,11 @@ import { useEffect } from "react";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Work } from "@/components/sections/Work";
-import { FeaturedWork } from "@/components/sections/FeaturedWork";
 import { GithubRepos } from "@/components/sections/GithubRepos";
 import { CaseStudies } from "@/components/sections/CaseStudies";
+import { TechStack } from "@/components/sections/TechStack";
+import { WhyMe } from "@/components/sections/WhyMe";
+import { WhatIBuild } from "@/components/sections/WhatIBuild";
 import { Skills } from "@/components/sections/Skills";
 import { Services } from "@/components/sections/Services";
 import { Experience } from "@/components/sections/Experience";
@@ -34,14 +36,16 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <CaseStudies />
       <About />
-      <FeaturedWork />
       <Work />
       <GithubRepos />
-      <CaseStudies />
+      <TechStack />
+      <WhyMe />
+      <WhatIBuild />
       <Skills />
-      <Services />
       <Experience />
+      <Services />
       <Process />
       <Testimonials />
       <Faq />

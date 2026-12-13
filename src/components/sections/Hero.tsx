@@ -1,167 +1,184 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, MapPin } from "lucide-react";
-import { PROFILE, PROJECTS, SKILL_GROUPS } from "@/data/portfolio";
+import { useEffect, useRef, useState } from "react";
+import { animate, motion, useInView, useReducedMotion } from "framer-motion";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { PROFILE, PROJECTS } from "@/data/portfolio";
+import { SNAPSHOT } from "@/data/github";
 import { SectionLink } from "@/components/layout/SectionLink";
-import { SocialLinks } from "@/components/layout/SocialLinks";
-import { TechIcon } from "@/components/common/TechIcon";
+import { useLang } from "@/i18n";
+import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-// Reads: "Bilingual web apps & websites for Gulf and European businesses — built with Next.js & Laravel."
-const HEADLINE: { text: string; serif?: boolean; small?: boolean }[] = [
-  { text: "Bilingual web apps" },
-  { text: "& websites for" },
-  { text: "Gulf and European", serif: true },
-  { text: "businesses" },
-  { text: "— built with Next.js & Laravel.", small: true },
-];
+const CLIENTS = PROJECTS.filter((p) => p.category === "Client Work").map((p) => p.title);
 
-const STATS = [
-  { value: PROFILE.experienceYears, label: "Years of hands-on development" },
-  { value: String(PROJECTS.length), label: "Projects built & shipped" },
-  { value: "Full stack", label: "React · Next.js · Laravel · MySQL" },
-  { value: "UTC+5", label: "Remote, overlapping UK / EU / Gulf hours" },
-];
+/** Types each word, pauses, deletes it, and moves on to the next one. */
+function useTypewriter(words: readonly string[], reduce: boolean | null) {
+  const [index, setIndex] = useState(0);
+  const [text, setText] = useState(reduce ? words[0] : "");
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    if (reduce) return;
+    const word = words[index % words.length];
+    let delay = deleting ? 55 : 110;
+    if (!deleting && text === word) delay = 1800;
+    if (deleting && text === "") delay = 300;
+
+    const id = window.setTimeout(() => {
+      if (!deleting && text === word) setDeleting(true);
+      else if (deleting && text === "") {
+        setDeleting(false);
+        setIndex((i) => i + 1);
+      } else setText(word.slice(0, text.length + (deleting ? -1 : 1)));
+    }, delay);
+    return () => window.clearTimeout(id);
+  }, [text, deleting, index, words, reduce]);
+
+  return text;
+}
+
+function Typed({ words }: { words: readonly string[] }) {
+  const reduce = useReducedMotion();
+  const text = useTypewriter(words, reduce);
+  return (
+    <>
+      <span className="serif-accent">{text}</span>
+      <span aria-hidden className="ms-1 inline-block h-[0.85em] w-[3px] translate-y-[0.08em] animate-blink bg-royal align-baseline" />
+    </>
+  );
+}
+
+function Counter({ to, suffix = "+" }: { to: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    const controls = animate(0, to, { duration: 1.6, ease: "easeOut", onUpdate: (v) => setValue(Math.round(v)) });
+    return () => controls.stop();
+  }, [inView, to]);
+
+  return (
+    <span ref={ref}>
+      {value}
+      {suffix}
+    </span>
+  );
+}
 
 export function Hero() {
   const reduce = useReducedMotion();
+  const { t, lang } = useLang();
+
   const fade = (delay: number) =>
     reduce
       ? {}
       : {
-          initial: { opacity: 0, y: 16 },
+          initial: { opacity: 0, y: 18 },
           animate: { opacity: 1, y: 0 },
           transition: { duration: 0.8, delay, ease: EASE },
         };
 
-  const marquee = SKILL_GROUPS.flatMap((g) => g.items);
+  const years = parseInt(PROFILE.experienceYears, 10) || 1;
+  const stats = [
+    { node: <Counter to={years} />, label: t("hero.stat1") },
+    { node: <Counter to={PROJECTS.length} />, label: t("hero.stat2") },
+    { node: <Counter to={SNAPSHOT.repos.length} />, label: t("hero.stat3") },
+    { node: <span>{lang === "ar" ? "الخليج · أوروبا" : "KSA · EU"}</span>, label: t("hero.stat4") },
+  ];
 
   return (
     <section id="home" aria-label="Introduction" className="relative overflow-hidden pt-32 sm:pt-40">
-      {/* Background: fine grid fading out + one soft light source */}
-      <div aria-hidden className="bg-grid mask-radial pointer-events-none absolute inset-0 -z-10" />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[-280px] -z-10 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.9),transparent)]"
-      />
+      {/* Background: drifting glows + faint grid */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="bg-grid mask-radial absolute inset-0" />
+        <div className="absolute -top-40 end-[-10%] h-[620px] w-[620px] animate-float rounded-full bg-royal/20 blur-[140px]" />
+        <div className="absolute start-[-15%] top-[35%] h-[480px] w-[480px] animate-float rounded-full bg-[hsl(190,60%,35%)]/10 blur-[140px] [animation-delay:-7s]" />
+      </div>
 
       <div className="container">
-        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
-          {/* Copy */}
-          <div className="lg:col-span-7">
-            <motion.div {...fade(0)} className="inline-flex items-center gap-2.5 rounded-full border border-border bg-card py-1.5 shadow-[0_1px_2px_rgba(38,52,69,0.05)] pl-2.5 pr-3.5 text-[12.5px] text-foreground/90">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping2 rounded-full bg-royal opacity-70" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-royal" />
-              </span>
-              {PROFILE.availability}
-            </motion.div>
-
-            <motion.p {...fade(0.08)} className="mt-7 font-mono text-[12px] uppercase tracking-[0.18em] text-muted-foreground">
-              {PROFILE.name} — {PROFILE.role}
-            </motion.p>
-
-            <h1 className="display mt-5 text-[2.4rem] leading-[1.04] sm:text-[3.4rem] xl:text-[3.85rem]">
-              {HEADLINE.map((line, i) => (
-                <span
-                  key={line.text}
-                  className={line.small ? "mt-3 block overflow-hidden pb-[0.06em] text-[0.5em] leading-snug text-muted-foreground" : "block overflow-hidden pb-[0.06em]"}
-                >
-                  <motion.span
-                    className={line.serif ? "serif-accent inline-block pr-2 text-[1.08em]" : "inline-block"}
-                    initial={reduce ? false : { y: "105%" }}
-                    animate={{ y: "0%" }}
-                    transition={{ duration: 0.9, delay: 0.15 + i * 0.08, ease: EASE }}
-                  >
-                    {line.text}
-                  </motion.span>
-                </span>
-              ))}
-            </h1>
-
-            <motion.p {...fade(0.5)} className="mt-7 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-              {PROFILE.summary}
-            </motion.p>
-
-            <motion.div {...fade(0.6)} className="mt-9 flex flex-wrap items-center gap-3">
-              <SectionLink to="contact" className="btn-primary">
-                Start a project <ArrowUpRight className="h-4 w-4" />
-              </SectionLink>
-              <SectionLink to="work" className="btn-ghost">
-                View my work <ArrowDownRight className="h-4 w-4" />
-              </SectionLink>
-            </motion.div>
-
-            <motion.div {...fade(0.7)} className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <SocialLinks />
-              <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                <MapPin className="h-3.5 w-3.5" /> {PROFILE.location} · {PROFILE.timezone}
-              </span>
-            </motion.div>
-          </div>
-
-          {/* Portrait */}
+        <div className="max-w-3xl">
           <motion.div
-            initial={reduce ? false : { opacity: 0, scale: 0.97, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.25, ease: EASE }}
-            className="mx-auto w-full max-w-[400px] lg:col-span-5 lg:ml-auto lg:mr-0"
+            {...fade(0)}
+            className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pe-3.5 ps-2.5 text-[12.5px] font-medium text-foreground/90 backdrop-blur"
           >
-            <figure className="group relative">
-              <div className="relative overflow-hidden rounded-[28px] border border-border bg-card p-2 shadow-[0_24px_60px_-30px_rgba(38,52,69,0.35)]">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[21px] bg-surface">
-                  <img
-                    src="/mujahid.webp"
-                    alt={`Portrait of ${PROFILE.name}`}
-                    width={800}
-                    height={800}
-                    decoding="async"
-                    className="h-full w-full object-cover object-[50%_20%] transition-transform [transition-duration:1200ms] ease-out group-hover:scale-[1.03]"
-                  />
-                </div>
-                <figcaption className="flex items-center justify-between gap-3 px-3 pb-2 pt-4">
-                  <div>
-                    <p className="text-[15px] font-semibold text-foreground">{PROFILE.name}</p>
-                    <p className="text-[13px] text-muted-foreground">{PROFILE.role}</p>
-                  </div>
-                  <span className="rounded-full border border-border bg-background px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-wider text-foreground">
-                    Remote
-                  </span>
-                </figcaption>
-              </div>
-            </figure>
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping2 rounded-full bg-emerald-400 opacity-70" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
+            {t("hero.badge")}
           </motion.div>
+
+          <motion.p {...fade(0.08)} className="mt-7 text-[15px] font-medium text-muted-foreground">
+            {lang === "ar" ? "مجاهد علي" : PROFILE.name} · <span className="text-foreground/80">{t("hero.role")}</span>
+          </motion.p>
+
+          <motion.h1
+            {...fade(0.15)}
+            className="display mt-4 text-[2.5rem] font-bold leading-[1.08] sm:text-[3.6rem] xl:text-[4.1rem]"
+          >
+            <Typed key={lang} words={t("hero.typed")} />{" "}
+            {t("hero.title1")}
+            <br className="hidden sm:block" /> {t("hero.title2")}
+            <br className="hidden sm:block" /> {t("hero.title3")}
+          </motion.h1>
+
+          <motion.p {...fade(0.3)} className="mt-7 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {t("hero.summary")}
+          </motion.p>
+
+          <motion.div {...fade(0.4)} className="mt-9 flex flex-wrap items-center gap-3">
+            <SectionLink to="case-studies" className="btn-primary h-12 px-6">
+              {t("hero.cta1")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+            </SectionLink>
+            <SectionLink to="contact" className="btn-ghost h-12 px-6">
+              {t("hero.cta2")}
+            </SectionLink>
+          </motion.div>
+
+          <motion.ul {...fade(0.5)} className="mt-8 space-y-2.5">
+            {(["hero.check1", "hero.check2", "hero.check3"] as const).map((k) => (
+              <li key={k} className="flex items-center gap-2.5 text-[14px] text-muted-foreground">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                {t(k)}
+              </li>
+            ))}
+          </motion.ul>
         </div>
 
-        {/* Quick facts */}
-        <motion.dl
-          {...fade(0.85)}
-          className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border lg:grid-cols-4"
-        >
-          {STATS.map((s) => (
-            <div key={s.label} className="bg-card p-5 sm:p-6">
+        {/* Animated counters */}
+        <motion.dl {...fade(0.6)} className="mt-16 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className="glow-card p-5 sm:p-6">
               <dt className="sr-only">{s.label}</dt>
-              <dd className="display text-2xl sm:text-3xl">{s.value}</dd>
-              <dd className="mt-1.5 text-[13px] leading-snug text-muted-foreground">{s.label}</dd>
+              <dd className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{s.node}</dd>
+              <dd className="mt-1.5 text-[13px] text-muted-foreground">{s.label}</dd>
             </div>
           ))}
         </motion.dl>
       </div>
 
-      {/* Tech marquee */}
-      <div className="mask-fade-x group relative mt-14 overflow-hidden border-y border-border py-5" aria-label="Technologies I use">
-        <ul className="flex w-max animate-marquee gap-10 group-hover:[animation-play-state:paused]">
-          {[...marquee, ...marquee].map((t, i) => (
-            <li
-              key={`${t}-${i}`}
-              aria-hidden={i >= marquee.length}
-              className="flex items-center gap-2.5 whitespace-nowrap text-sm text-muted-foreground"
-            >
-              <TechIcon name={t} className="h-[18px] w-[18px] opacity-80" />
-              {t}
-            </li>
-          ))}
-        </ul>
+      {/* Client marquee */}
+      <div className="mt-16 border-y border-white/[0.06] bg-white/[0.015] py-7">
+        <p className="container mb-5 text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+          {t("hero.trusted")}
+        </p>
+        <div className="mask-fade-x group relative overflow-hidden" dir="ltr">
+          <ul className="flex w-max animate-marquee items-center gap-16 group-hover:[animation-play-state:paused]">
+            {[...CLIENTS, ...CLIENTS, ...CLIENTS, ...CLIENTS].map((c, i) => (
+              <li
+                key={`${c}-${i}`}
+                aria-hidden={i >= CLIENTS.length}
+                className={cn(
+                  "whitespace-nowrap font-heading text-2xl font-bold tracking-tight text-foreground/30 transition-colors hover:text-foreground/80",
+                )}
+              >
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

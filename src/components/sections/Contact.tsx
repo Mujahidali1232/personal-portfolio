@@ -1,3 +1,4 @@
+import { useLang } from "@/i18n";
 import { useState, type ReactNode } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -69,6 +70,8 @@ async function sendEnquiry(v: Enquiry) {
 type Status = "idle" | "submitting" | "success" | "error";
 
 export function Contact() {
+  const { lang } = useLang();
+  const ar = lang === "ar";
   const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -123,9 +126,9 @@ export function Contact() {
           {/* Left — pitch & direct contact */}
           <div className="lg:col-span-5">
             <Reveal>
-              <span className="eyebrow">Contact</span>
+              <span className="eyebrow">{ar ? "تواصل" : "Contact"}</span>
               <h2 className="display mt-5 text-balance text-[2.4rem] leading-[1.02] sm:text-5xl md:text-6xl">
-                Have a project in mind? <span className="serif-accent">Let's talk.</span>
+                {ar ? <>لديك مشروع في ذهنك؟ <span className="serif-accent">لنتحدث.</span></> : <>Building a web product? <span className="serif-accent">Let's talk.</span></>}
               </h2>
               <p className="mt-6 max-w-md text-pretty leading-relaxed text-muted-foreground">
                 Tell me about your business, your timeline and what you need — a new bilingual website, a web app, or

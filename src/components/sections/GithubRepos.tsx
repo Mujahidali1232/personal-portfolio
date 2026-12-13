@@ -19,9 +19,10 @@ export function GithubRepos() {
   const visible = expanded ? repos : repos.slice(0, INITIAL);
 
   return (
-    <section id="github" className="border-b border-border bg-surface pb-24 md:pb-32">
+    <section id="github" className="border-b border-border pb-24 md:pb-32">
       <div className="container">
         <SectionHeading
+          ar={{ eyebrow: "مفتوح المصدر", title: <>المزيد على <span className="serif-accent">GitHub</span></> }}
           eyebrow="Open source"
           title={
             <>

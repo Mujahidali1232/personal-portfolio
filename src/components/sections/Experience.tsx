@@ -47,6 +47,7 @@ export function Experience() {
     <section id="experience" className="py-24 md:py-32">
       <div className="container">
         <SectionHeading
+          ar={{ eyebrow: "الخبرة", title: <>أين <span className="serif-accent">عملت</span></> }}
           eyebrow="Experience"
           title={
             <>

@@ -1,24 +1,27 @@
+import { useLang } from "@/i18n";
 import * as Accordion from "@radix-ui/react-accordion";
 import { Plus } from "lucide-react";
 import { FAQS, PROFILE } from "@/data/portfolio";
 import { Reveal } from "@/components/common/Reveal";
 
 export function Faq() {
+  const { lang } = useLang();
+  const ar = lang === "ar";
   return (
     <section id="faq" className="py-24 md:py-32">
       <div className="container">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Reveal className="lg:sticky lg:top-32">
-              <span className="eyebrow">FAQ</span>
+              <span className="eyebrow">{ar ? "الأسئلة الشائعة" : "FAQ"}</span>
               <h2 className="display mt-5 text-balance text-[2rem] leading-[1.05] sm:text-4xl md:text-5xl">
-                Questions, <span className="serif-accent">answered</span>
+                {ar ? <>أسئلة <span className="serif-accent">وإجابات</span></> : <>Frequently asked <span className="serif-accent">questions</span></>}
               </h2>
               <p className="mt-5 text-muted-foreground">
-                Everything clients and hiring teams usually ask first. Still curious?
+                {ar ? "كل ما يسأله العملاء عادةً أولاً. لديك سؤال آخر؟" : "Everything clients and hiring teams usually ask first. Still curious?"}
               </p>
               <a href={`mailto:${PROFILE.email}`} className="link-underline mt-4 text-brand">
-                Ask me directly
+                {ar ? "اسألني مباشرة" : "Ask me directly"}
               </a>
             </Reveal>
           </div>

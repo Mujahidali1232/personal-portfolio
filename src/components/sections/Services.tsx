@@ -21,9 +21,10 @@ const REGULAR = SERVICES.filter((s) => !s.highlight);
 
 export function Services() {
   return (
-    <section id="services" className="border-y border-border bg-surface py-24 md:py-32">
+    <section id="services" className="border-y border-border py-24 md:py-32">
       <div className="container">
         <SectionHeading
+          ar={{ eyebrow: "الخدمات", title: <>كيف يمكنني <span className="serif-accent">مساعدتك</span></> }}
           eyebrow="Services"
           title={
             <>

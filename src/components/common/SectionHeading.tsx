@@ -1,24 +1,25 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { useLang } from "@/i18n";
 import { Reveal } from "./Reveal";
 
-interface SectionHeadingProps {
+interface HeadingText {
   eyebrow: string;
   title: ReactNode;
   description?: ReactNode;
+}
+
+interface SectionHeadingProps extends HeadingText {
+  /** Arabic versions, shown when the language toggle is set to عربي. */
+  ar?: Partial<HeadingText>;
   align?: "left" | "center";
   action?: ReactNode;
   className?: string;
 }
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  description,
-  align = "left",
-  action,
-  className,
-}: SectionHeadingProps) {
+export function SectionHeading({ ar, align = "left", action, className, ...en }: SectionHeadingProps) {
+  const { lang } = useLang();
+  const { eyebrow, title, description } = lang === "ar" && ar ? { ...en, ...ar } : en;
   const centered = align === "center";
   return (
     <div
@@ -31,7 +32,7 @@ export function SectionHeading({
     >
       <Reveal className={cn("max-w-2xl", centered && "mx-auto")}>
         <span className="eyebrow">{eyebrow}</span>
-        <h2 className="display mt-5 text-balance text-[2rem] leading-[1.05] sm:text-4xl md:text-5xl">{title}</h2>
+        <h2 className="display mt-5 text-balance text-[2rem] font-bold leading-[1.08] sm:text-4xl md:text-5xl">{title}</h2>
         {description && (
           <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">{description}</p>
         )}

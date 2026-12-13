@@ -16,6 +16,7 @@ export function Testimonials() {
     <section id="testimonials" className="py-24 md:py-32">
       <div className="container">
         <SectionHeading
+          ar={{ eyebrow: "آراء العملاء", title: <>ماذا يقول <span className="serif-accent">العملاء</span></> }}
           eyebrow="Testimonials"
           title={
             <>

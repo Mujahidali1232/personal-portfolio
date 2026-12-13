@@ -9,6 +9,7 @@ export function Skills() {
     <section id="skills" className="py-24 md:py-32">
       <div className="container">
         <SectionHeading
+          ar={{ eyebrow: "المهارات التقنية", title: <>تقنيات حديثة <span className="serif-accent">من البداية للنهاية</span></> }}
           eyebrow="Technical skills"
           title={
             <>

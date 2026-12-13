@@ -7,39 +7,35 @@
 /* ------------------------------------------------------------------ */
 @layer base {
   :root {
-    /* Ice Blue + Silver Grey + Royal Blue */
-    --background: 210 60% 98%;      /* #F7FAFD page */
-    --surface: 204 84% 93%;         /* #DCEFFC ice blue sections */
-    --foreground: 213 29% 21%;      /* #263445 text & headings */
+    /* Dark "midnight" theme with a teal accent */
+    --background: 220 30% 4%;            /* #07090D */
+    --surface: 220 25% 7%;
+    --foreground: 0 0% 100%;
 
-    --card: 0 0% 100%;              /* #FFFFFF cards */
-    --card-foreground: 213 29% 21%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 213 29% 21%;
+    --card: 220 22% 8%;
+    --card-foreground: 210 30% 96%;
+    --popover: 222 22% 9%;
+    --popover-foreground: 210 30% 96%;
 
-    /* Royal blue #3478D4 is used exactly for accents, rings, dots and lines.
-     * Filled buttons use the same hue 2% deeper (#2D72D2) so white labels
-     * reach 4.7:1; royal-blue text uses #2B66B8 (4.8:1 on ice blue, 5.4:1
-     * on the page). Exact #3478D4 is 4.4:1 / 3.7:1 — below WCAG AA for text. */
-    --royal: 215 65% 52%;           /* #3478D4 */
-    --primary: 215 65% 50%;         /* #2D72D2 */
-    --primary-foreground: 0 0% 100%;
-    --brand: 215 62% 45%;           /* #2B66B8 */
+    --royal: 184 47% 62%;           /* #6EC4CC teal accent */
+    --primary: 184 47% 62%;
+    --primary-foreground: 222 40% 6%;
+    --brand: 180 55% 74%;
 
-    --secondary: 204 84% 93%;
-    --secondary-foreground: 213 29% 21%;
-    --muted: 204 84% 93%;
-    --muted-foreground: 212 18% 39%; /* #526377 — 5.2:1 on ice blue, 5.9:1 on page */
-    --accent: 204 84% 93%;
-    --accent-foreground: 213 29% 21%;
+    --secondary: 222 20% 12%;
+    --secondary-foreground: 210 30% 96%;
+    --muted: 222 20% 12%;
+    --muted-foreground: 218 11% 65%;     /* #9CA3AF */
+    --accent: 222 20% 12%;
+    --accent-foreground: 210 30% 96%;
 
-    --destructive: 0 65% 45%;
+    --destructive: 0 75% 58%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 211 28% 79%;          /* #B9C8D8 silver grey */
-    --hairline: 209 42% 88%;        /* softer silver for card edges */
-    --input: 211 28% 79%;
-    --ring: 215 65% 52%;
+    --border: 220 18% 16%;
+    --hairline: 220 18% 14%;
+    --input: 220 18% 18%;
+    --ring: 184 47% 62%;
 
     --radius: 1rem;
   }
@@ -53,9 +49,31 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  html {
+    color-scheme: dark;
+  }
+  html[lang="ar"] body {
+    font-family: "IBM Plex Sans Arabic", "Open Sans", system-ui, sans-serif;
+  }
+  html[lang="ar"] .display,
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3 {
+    font-family: "IBM Plex Sans Arabic", "DM Sans", system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: hsl(var(--background)); }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 999px; }
+
   body {
     @apply bg-background font-sans text-foreground antialiased;
-    font-feature-settings: "ss01", "cv11";
+    /* Same layered glow as the reference: slate-gray at the top, teal tints lower down */
+    background-image:
+      radial-gradient(70% 50% at 90% 95%, rgba(18, 70, 84, 0.42), transparent 62%),
+      radial-gradient(60% 45% at 5% 55%, rgba(18, 70, 84, 0.18), transparent 60%),
+      radial-gradient(70% 40% at 50% 0, rgba(30, 41, 59, 0.45), transparent 65%);
+    
     text-rendering: optimizeLegibility;
   }
 
@@ -93,11 +111,11 @@
 /* ------------------------------------------------------------------ */
 @layer components {
   .eyebrow {
-    @apply inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground;
+    @apply inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-brand;
   }
   .eyebrow::before {
     content: "";
-    @apply h-px w-6 bg-royal/60;
+    @apply h-px w-6 bg-royal;
   }
 
   .display {
@@ -105,25 +123,36 @@
   }
 
   .serif-accent {
-    @apply font-serif font-normal italic tracking-[-0.01em] text-brand;
+    @apply bg-gradient-to-r from-[hsl(178,60%,78%)] via-royal to-[hsl(192,55%,56%)] bg-clip-text text-transparent;
+  }
+  [dir="rtl"] .serif-accent {
+    @apply bg-gradient-to-l;
+  }
+
+  .glass-nav {
+    @apply border-b border-white/[0.08] bg-[rgba(7,9,13,0.85)] backdrop-blur-[14px];
+  }
+
+  .glow-card {
+    @apply rounded-2xl border border-white/[0.08] bg-white/[0.02] bg-gradient-to-b from-white/[0.07] to-white/[0.02] transition-all duration-500 hover:border-royal/40 hover:shadow-[0_0_40px_-12px_hsl(var(--royal)/0.45)];
   }
 
   .panel {
-    @apply rounded-2xl border border-hairline bg-card shadow-[0_1px_2px_rgba(38,52,69,0.04)];
+    @apply rounded-2xl border border-white/[0.07] bg-card/80;
   }
 
   .chip {
-    @apply inline-flex items-center rounded-full border border-border bg-background px-2.5 py-1 font-mono text-[11px] text-muted-foreground;
+    @apply inline-flex items-center rounded-full border border-royal/20 bg-royal/[0.07] px-2.5 py-1 text-[11px] font-medium text-brand;
   }
 
   .btn {
     @apply inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-sm font-medium transition-all duration-300 disabled:pointer-events-none disabled:opacity-60;
   }
   .btn-primary {
-    @apply btn bg-primary text-primary-foreground hover:bg-brand hover:shadow-[0_10px_30px_-14px_rgba(38,52,69,0.55)];
+    @apply btn bg-gradient-to-r from-[hsl(178,60%,78%)] to-royal font-semibold text-primary-foreground shadow-[0_0_30px_-8px_hsl(var(--royal)/0.6)] hover:shadow-[0_0_40px_-6px_hsl(var(--royal)/0.8)] hover:brightness-110;
   }
   .btn-ghost {
-    @apply btn border border-border bg-card text-foreground hover:border-royal/50 hover:text-brand hover:shadow-[0_8px_24px_-16px_rgba(38,52,69,0.45)];
+    @apply btn border border-white/10 bg-white/[0.03] text-foreground hover:border-royal/50 hover:bg-white/[0.06] hover:text-brand;
   }
 
   .link-underline {
@@ -152,7 +181,7 @@
     transition: opacity 0.4s ease;
     background: radial-gradient(
       420px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(52, 120, 212, 0.08),
+      rgba(110, 196, 204, 0.12),
       transparent 45%
     );
     z-index: -1;
@@ -164,8 +193,8 @@
 
 @layer utilities {
   .bg-grid {
-    background-image: linear-gradient(to right, rgba(52,120,212,0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(52,120,212,0.07) 1px, transparent 1px);
+    background-image: linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
     background-size: 56px 56px;
   }
   .mask-radial {

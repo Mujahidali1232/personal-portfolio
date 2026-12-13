@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useLocation } from "wouter";
-import { NAV_LINKS, PROFILE } from "@/data/portfolio";
+import { PROFILE } from "@/data/portfolio";
 import { useActiveSection, useScrolled } from "@/hooks/use-portfolio";
+import { useLang } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { SectionLink } from "./SectionLink";
 
-// Also observe sections without a nav item so the highlight clears over them.
-const SECTION_IDS = ["home", ...NAV_LINKS.map((l) => l.id), "github", "process", "contact"];
+const DESKTOP_IDS = ["about", "projects", "case-studies", "services", "experience", "faq"] as const;
+const MOBILE_IDS = ["home", "about", "case-studies", "projects", "skills", "services", "experience", "process", "faq", "contact"] as const;
+const SECTION_IDS = ["home", ...DESKTOP_IDS, "github", "tech-stack", "why", "what-i-build", "skills", "process", "contact"];
 const NO_IDS: string[] = [];
 
 export function Navbar() {
@@ -18,8 +20,8 @@ export function Navbar() {
   const active = useActiveSection(location === "/" ? SECTION_IDS : NO_IDS);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
+  const { t, lang } = useLang();
 
-  // Lock scroll + close on Escape while the mobile menu is open.
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -44,64 +46,59 @@ export function Navbar() {
       <motion.div
         aria-hidden
         style={{ scaleX: progress }}
-        className="fixed inset-x-0 top-0 z-[60] h-px origin-left bg-royal/80"
+        className={cn(
+          "fixed inset-x-0 top-0 z-[70] h-[3px] bg-gradient-to-r from-[hsl(178,60%,78%)] via-royal to-[hsl(192,55%,56%)]",
+          lang === "ar" ? "origin-right" : "origin-left",
+        )}
       />
 
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-        <nav
-          aria-label="Primary"
-          className={cn(
-            "mx-auto flex h-14 max-w-[1200px] items-center justify-between rounded-full border px-3 pl-4 transition-all duration-500 sm:pl-5",
-            scrolled || open
-              ? "border-border bg-card/85 shadow-[0_10px_30px_-18px_rgba(38,52,69,0.35)] backdrop-blur-xl"
-              : "border-transparent bg-transparent",
-          )}
-        >
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+          scrolled || open ? "glass-nav" : "border-b border-transparent bg-transparent",
+        )}
+      >
+        <nav aria-label="Primary" className="container flex h-[68px] items-center justify-between gap-4">
           <SectionLink
             to="home"
-            className="group flex items-center gap-2.5 text-[15px] font-semibold tracking-tight"
+            className="font-heading text-[19px] font-bold tracking-tight text-foreground"
             aria-label={`${PROFILE.name} — home`}
             onClick={() => setOpen(false)}
           >
-            <span className="grid h-8 w-8 place-items-center rounded-full border border-border bg-card font-mono text-[11px] text-foreground transition-colors group-hover:border-royal/50">
-              MA
-            </span>
-            <span>
-              Mujahid<span className="text-muted-foreground"> Ali</span>
-            </span>
+            {lang === "ar" ? "مجاهد علي" : PROFILE.name}
           </SectionLink>
 
-          <ul className="hidden items-center gap-1 lg:flex">
-            {NAV_LINKS.map((link) => (
-              <li key={link.id}>
+          <ul className="hidden items-center gap-0.5 lg:flex">
+            {DESKTOP_IDS.map((id) => (
+              <li key={id}>
                 <SectionLink
-                  to={link.id}
+                  to={id}
                   className={cn(
-                    "relative isolate rounded-full px-3.5 py-2 text-[13.5px] transition-colors",
-                    active === link.id ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                    "relative px-3 py-2 text-[14px] font-medium transition-colors",
+                    active === id ? "text-foreground" : "text-foreground/70 hover:text-foreground",
                   )}
                 >
-                  {active === link.id && (
+                  {t(`nav.${id}`)}
+                  {active === id && (
                     <motion.span
                       layoutId="nav-active"
-                      className="absolute inset-0 -z-10 rounded-full bg-surface"
+                      className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-royal"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}
-                  {link.label}
                 </SectionLink>
               </li>
             ))}
           </ul>
 
-          <div className="flex items-center gap-2">
-            <SectionLink to="contact" className="btn-primary hidden h-9 px-4 text-[13px] sm:inline-flex">
-              Let's talk <ArrowUpRight className="h-3.5 w-3.5" />
+          <div className="flex items-center gap-2.5">
+            <SectionLink to="contact" className="btn-primary hidden h-10 px-5 text-[14px] sm:inline-flex">
+              {t("nav.hire")}
             </SectionLink>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="grid h-10 w-10 place-items-center rounded-full border border-border text-foreground transition-colors hover:bg-surface lg:hidden"
+              className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-foreground transition-colors hover:bg-white/5 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -114,42 +111,51 @@ export function Navbar() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-xl lg:hidden"
-          >
-            <div className="container flex h-full flex-col justify-between pb-10 pt-28">
-              <ul className="space-y-1">
-                {[{ label: "Home", id: "home" }, ...NAV_LINKS, { label: "Contact", id: "contact" }].map((link, i) => (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setOpen(false)}
+              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+            />
+            <motion.aside
+              id="mobile-menu"
+              aria-label="Mobile navigation"
+              initial={{ x: lang === "ar" ? "-100%" : "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: lang === "ar" ? "-100%" : "100%" }}
+              transition={{ type: "spring", stiffness: 320, damping: 34 }}
+              className="fixed inset-y-0 end-0 z-[45] flex w-[82%] max-w-sm flex-col border-s border-white/10 bg-[hsl(222,26%,6%)] px-6 pb-8 pt-24 lg:hidden"
+            >
+              <ul className="flex-1 space-y-1 overflow-y-auto">
+                {MOBILE_IDS.map((id, i) => (
                   <motion.li
-                    key={link.id}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.04 * i, duration: 0.35 }}
+                    key={id}
+                    initial={{ opacity: 0, x: lang === "ar" ? -12 : 12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.03 * i + 0.1 }}
                   >
                     <SectionLink
-                      to={link.id}
+                      to={id}
                       onClick={() => setOpen(false)}
-                      className="flex items-baseline gap-4 border-b border-border py-3.5 text-2xl font-medium tracking-tight text-foreground/90 hover:text-foreground"
+                      className={cn(
+                        "block rounded-xl px-3 py-2.5 text-[17px] font-medium transition-colors",
+                        active === id ? "bg-white/[0.06] text-foreground" : "text-foreground/75 hover:bg-white/[0.04] hover:text-foreground",
+                      )}
                     >
-                      <span className="font-mono text-[11px] text-muted-foreground">0{i + 1}</span>
-                      {link.label}
+                      {t(`nav.${id}`)}
                     </SectionLink>
                   </motion.li>
                 ))}
               </ul>
-              <div className="mt-8 space-y-2 text-sm text-muted-foreground">
-                <a href={`mailto:${PROFILE.email}`} className="block text-foreground">
-                  {PROFILE.email}
-                </a>
-                <p>{PROFILE.availability}</p>
+              <div className="mt-6 space-y-4 border-t border-white/10 pt-6">
+                <SectionLink to="contact" onClick={() => setOpen(false)} className="btn-primary w-full">
+                  {t("nav.hire")}
+                </SectionLink>
               </div>
-            </div>
-          </motion.div>
+            </motion.aside>
+          </>
         )}
       </AnimatePresence>
     </>

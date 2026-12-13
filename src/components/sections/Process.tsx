@@ -6,9 +6,10 @@ import { SectionLink } from "@/components/layout/SectionLink";
 
 export function Process() {
   return (
-    <section id="process" className="border-y border-border bg-surface py-24 md:py-32">
+    <section id="process" className="border-y border-border py-24 md:py-32">
       <div className="container">
         <SectionHeading
+          ar={{ eyebrow: "طريقة العمل", title: <>مسار واضح من <span className="serif-accent">الفكرة إلى الإطلاق</span></> }}
           eyebrow="Process"
           title={
             <>

@@ -1,3 +1,4 @@
+import { useLang } from "@/i18n";
 import { Code2, MessagesSquare, Zap } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { Reveal } from "@/components/common/Reveal";
@@ -28,6 +29,8 @@ const FACTS = [
 ];
 
 export function About() {
+  const { lang } = useLang();
+  const ar = lang === "ar";
   return (
     <section id="about" className="py-24 md:py-32">
       <div className="container">
@@ -35,15 +38,47 @@ export function About() {
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
               <Reveal>
-                <span className="eyebrow">About me</span>
+                <span className="eyebrow">{ar ? "نبذة عني" : "About me"}</span>
                 <h2 className="display mt-5 text-balance text-[2rem] leading-[1.08] sm:text-4xl md:text-[2.75rem]">
-                  A developer who cares about <span className="serif-accent">how it works</span> and{" "}
-                  <span className="serif-accent">how it feels.</span>
+                  {ar ? (
+                    <>مطوّر يهتم <span className="serif-accent">بكيف يعمل المنتج</span> و<span className="serif-accent">كيف يشعر به المستخدم.</span></>
+                  ) : (
+                    <>
+                      A developer who cares about <span className="serif-accent">how it works</span> and{" "}
+                      <span className="serif-accent">how it feels.</span>
+                    </>
+                  )}
                 </h2>
               </Reveal>
 
+              <Reveal delay={0.05}>
+                <figure className="glow-card mt-10 overflow-hidden p-2">
+                  <div className="relative aspect-[4/4] overflow-hidden rounded-xl">
+                    <img
+                      src="/mujahid.webp"
+                      alt={`Portrait of ${PROFILE.name}`}
+                      width={800}
+                      height={800}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-[50%_20%]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
+                    <figcaption className="absolute bottom-3 start-4 end-4 flex items-end justify-between">
+                      <span>
+                        <span className="block font-heading text-base font-bold text-foreground">{PROFILE.name}</span>
+                        <span className="text-[13px] text-foreground/70">{PROFILE.role}</span>
+                      </span>
+                      <span className="rounded-full border border-white/15 bg-black/40 px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-foreground backdrop-blur">
+                        Remote
+                      </span>
+                    </figcaption>
+                  </div>
+                </figure>
+              </Reveal>
+
               <Reveal delay={0.1}>
-                <dl className="mt-10 divide-y divide-border border-y border-border">
+                <dl className="mt-8 divide-y divide-border border-y border-border">
                   {FACTS.map((f) => (
                     <div key={f.label} className="flex items-baseline justify-between gap-6 py-3.5 text-sm">
                       <dt className="text-muted-foreground">{f.label}</dt>
