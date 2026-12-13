@@ -1,6 +1,7 @@
 import { Building2, CalendarCheck, LayoutDashboard, Languages, RefreshCw, ShoppingBag } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Reveal } from "@/components/common/Reveal";
+import { Tilt } from "@/components/common/Tilt";
 import { useBi, useLang } from "@/i18n";
 
 const ITEMS = [
@@ -23,10 +24,14 @@ export function WhatIBuild() {
           {ITEMS.map(({ icon: Icon, en, ar }, i) => {
             const [title, text] = bi<readonly string[]>(en, ar);
             return (
-              <Reveal key={en[0]} delay={i * 0.04} className="glow-card group p-7">
+              <Reveal key={en[0]} delay={i * 0.04} className="h-full">
+                <Tilt className="h-full">
+                <div className="glow-card group p-7 h-full">
                 <Icon className="h-6 w-6 text-brand transition-transform duration-500 group-hover:scale-110" strokeWidth={1.6} />
                 <h3 className="mt-5 font-heading text-lg font-semibold text-foreground">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              </div>
+              </Tilt>
               </Reveal>
             );
           })}

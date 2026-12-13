@@ -9,6 +9,7 @@ import { ProjectCover } from "@/components/common/ProjectCover";
 import { LanguageBadge } from "@/components/common/LanguageBadge";
 import { handleSpotlight } from "@/hooks/use-portfolio";
 import { cn } from "@/lib/utils";
+import { Tilt } from "@/components/common/Tilt";
 import { useLang } from "@/i18n";
 
 const FILTER_AR: Record<string, string> = {
@@ -92,7 +93,9 @@ export function Work() {
                 exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.18 } }}
                 transition={{ duration: 0.5, delay: Math.min(i, 6) * 0.04, ease: [0.22, 1, 0.36, 1] }}
               >
-                <ProjectCard project={p} />
+                <Tilt className="h-full" max={6}>
+                  <ProjectCard project={p} />
+                </Tilt>
               </motion.li>
             ))}
           </AnimatePresence>

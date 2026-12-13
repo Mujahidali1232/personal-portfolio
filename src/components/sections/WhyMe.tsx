@@ -1,6 +1,7 @@
 import { Clock, Globe2, Layers, MessageSquare, ShieldCheck, Zap } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Reveal } from "@/components/common/Reveal";
+import { Tilt } from "@/components/common/Tilt";
 import { useBi, useLang } from "@/i18n";
 
 const REASONS = [
@@ -47,12 +48,16 @@ export function WhyMe() {
           {REASONS.map(({ icon: Icon, en, ar }, i) => {
             const [title, text] = bi<readonly string[]>(en, ar);
             return (
-              <Reveal key={en[0]} delay={i * 0.05} className="glow-card p-6">
+              <Reveal key={en[0]} delay={i * 0.05} className="h-full">
+                <Tilt className="h-full">
+                <div className="glow-card p-6 h-full">
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-royal/10 text-brand ring-1 ring-royal/25">
                   <Icon className="h-5 w-5" strokeWidth={1.8} />
                 </span>
                 <h3 className="mt-5 font-heading text-lg font-semibold text-foreground">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              </div>
+              </Tilt>
               </Reveal>
             );
           })}

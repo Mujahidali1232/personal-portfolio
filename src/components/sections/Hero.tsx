@@ -6,6 +6,8 @@ import { SNAPSHOT } from "@/data/github";
 import { SectionLink } from "@/components/layout/SectionLink";
 import { useLang } from "@/i18n";
 import { cn } from "@/lib/utils";
+import { ProfileCard3D } from "@/components/common/ProfileCard3D";
+import { Tilt } from "@/components/common/Tilt";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -93,11 +95,16 @@ export function Hero() {
       {/* Background: drifting glows + faint grid */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="bg-grid mask-radial absolute inset-0" />
+        {/* 3D grid floor */}
+        <div className="absolute inset-x-0 bottom-0 h-[420px] overflow-hidden [perspective:600px]">
+          <div className="grid-floor absolute -inset-x-1/2 bottom-[-40%] h-[200%] [transform:rotateX(68deg)]" />
+        </div>
         <div className="absolute -top-40 end-[-10%] h-[620px] w-[620px] animate-float rounded-full bg-royal/20 blur-[140px]" />
         <div className="absolute start-[-15%] top-[35%] h-[480px] w-[480px] animate-float rounded-full bg-[hsl(190,60%,35%)]/10 blur-[140px] [animation-delay:-7s]" />
       </div>
 
       <div className="container">
+        <div className="grid items-center gap-16 lg:grid-cols-[1.25fr_1fr] lg:gap-10">
         <div className="max-w-3xl">
           <motion.div
             {...fade(0)}
@@ -116,12 +123,12 @@ export function Hero() {
 
           <motion.h1
             {...fade(0.15)}
-            className="display mt-4 text-[2.5rem] font-bold leading-[1.08] sm:text-[3.6rem] xl:text-[4.1rem]"
+            className="display mt-4 text-[2.5rem] font-bold leading-[1.08] sm:text-[3.4rem] lg:text-[3.1rem] xl:text-[3.6rem]"
           >
             <Typed key={lang} words={t("hero.typed")} />{" "}
-            {t("hero.title1")}
-            <br className="hidden sm:block" /> {t("hero.title2")}
-            <br className="hidden sm:block" /> {t("hero.title3")}
+            {t("hero.title1")}{" "}
+            {t("hero.title2")}{" "}
+            {t("hero.title3")}
           </motion.h1>
 
           <motion.p {...fade(0.3)} className="mt-7 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -147,14 +154,26 @@ export function Hero() {
           </motion.ul>
         </div>
 
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 30, rotateX: 12 }}
+          animate={{ opacity: 1, y: 0, rotateX: 0 }}
+          transition={{ duration: 1.1, delay: 0.25, ease: EASE }}
+          className="px-6 sm:px-10"
+        >
+          <ProfileCard3D />
+        </motion.div>
+        </div>
+
         {/* Animated counters */}
         <motion.dl {...fade(0.6)} className="mt-16 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {stats.map((s) => (
-            <div key={s.label} className="glow-card p-5 sm:p-6">
+            <Tilt key={s.label} className="h-full" max={12}>
+            <div className="glow-card h-full p-5 sm:p-6">
               <dt className="sr-only">{s.label}</dt>
               <dd className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{s.node}</dd>
               <dd className="mt-1.5 text-[13px] text-muted-foreground">{s.label}</dd>
             </div>
+            </Tilt>
           ))}
         </motion.dl>
       </div>

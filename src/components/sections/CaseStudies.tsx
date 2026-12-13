@@ -4,6 +4,7 @@ import { CASE_STUDIES } from "@/data/portfolio";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { ProjectCover } from "@/components/common/ProjectCover";
 import { Reveal } from "@/components/common/Reveal";
+import { Tilt } from "@/components/common/Tilt";
 import { handleSpotlight } from "@/hooks/use-portfolio";
 import { useLang } from "@/i18n";
 
@@ -26,6 +27,7 @@ export function CaseStudies() {
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {CASE_STUDIES.map((p, i) => (
             <Reveal as="li" key={p.slug} delay={i * 0.06}>
+              <Tilt className="h-full">
               <Link
                 href={`/work/${p.slug}`}
                 onMouseMove={handleSpotlight}
@@ -58,6 +60,7 @@ export function CaseStudies() {
                   </span>
                 </div>
               </Link>
+              </Tilt>
             </Reveal>
           ))}
         </ul>

@@ -212,3 +212,20 @@
     text-wrap: pretty;
   }
 }
+
+/* Perspective grid floor under the hero */
+@layer utilities {
+  .grid-floor {
+    background-image:
+      linear-gradient(to right, hsl(var(--royal) / 0.22) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--royal) / 0.22) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.6) 35%, transparent 70%);
+    mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.6) 35%, transparent 70%);
+    animation: grid-move 6s linear infinite;
+  }
+  @keyframes grid-move {
+    from { background-position: 0 0; }
+    to { background-position: 0 64px; }
+  }
+}
