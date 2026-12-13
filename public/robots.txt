@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://personal-portfolio-qz1e.vercel.app/sitemap.xml
+Sitemap: https://mujahidali.vercel.app/sitemap.xml

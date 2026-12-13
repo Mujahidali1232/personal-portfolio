@@ -9,7 +9,7 @@
  * automatically while the list is empty.
  */
 
-export const SITE_URL = "https://personal-portfolio-qz1e.vercel.app";
+export const SITE_URL = "https://mujahidali.vercel.app";
 
 /**
  * Home page title & description. Keep the static copies in index.html
