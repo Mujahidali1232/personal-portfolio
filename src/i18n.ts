@@ -36,7 +36,7 @@ const DICT = {
     "hero.check1": "Replies within one business day",
     "hero.check2": "Overlap with KSA, UAE & EU hours",
     "hero.check3": "English & Arabic (RTL) websites",
-    "hero.stat1": "Years Experience",
+    "hero.stat1": "Years Building Web Apps",
     "hero.stat2": "Projects Shipped",
     "hero.stat3": "GitHub Repositories",
     "hero.stat4": "Client Markets",

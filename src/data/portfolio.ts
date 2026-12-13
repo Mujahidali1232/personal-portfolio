@@ -138,7 +138,7 @@ export const PROFILE = {
     "My focus is the part clients feel most: interfaces that are fast and easy to use, backends that are structured and maintainable, and code that the next developer can pick up without a headache.",
     "I work remotely with clear communication, regular progress updates and a staging link early — so you see real progress, not a surprise at the end.",
   ],
-  experienceYears: "1+",
+  experienceYears: "3+",
   email: "aleemujahid445@gmail.com",
   phone: "+92 306 3358996",
   whatsapp: "923063358996",
