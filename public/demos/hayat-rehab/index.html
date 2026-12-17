@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hayat Rehabilitation Center | Rehabilitation Center in Sharjah</title>
+<meta name="description" content="Hayat Rehabilitation Center, Asas Building, Maleha St, Sharjah. Rated 5.0 on Google. Book on WhatsApp.">
+<style>
+  :root { --teal:#0f766e; --teal-dark:#115e59; --mint:#ccfbf1; --ink:#0f172a; --muted:#475569; --bg:#f8fafc; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { overflow-x:hidden; max-width:100%; }
+  .hero-grid > *, .about-grid > *, .contact-grid > * { min-width:0; }
+  body { font-family:"Segoe UI", system-ui, -apple-system, Arial, sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 20px; }
+  .demo-bar { background:#fef3c7; color:#92400e; text-align:center; font-size:13px; padding:6px 10px; }
+  header { position:sticky; top:0; background:rgba(255,255,255,.95); backdrop-filter:blur(6px); border-bottom:1px solid #e2e8f0; z-index:10; }
+  .nav { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .logo { font-weight:800; color:var(--teal); font-size:18px; }
+  .logo small { display:block; font-weight:500; color:var(--muted); font-size:12px; }
+  .nav ul { display:flex; gap:22px; list-style:none; font-size:15px; }
+  .btn { display:inline-block; background:var(--teal); color:#fff; padding:12px 22px; border-radius:999px; font-weight:600; transition:.2s; }
+  .btn:hover { background:var(--teal-dark); }
+  .btn.ghost { background:#fff; color:var(--teal); border:2px solid var(--teal); }
+  .hero { background:linear-gradient(135deg,#f0fdfa 0%,#e0f2fe 100%); padding:70px 0 60px; }
+  .hero-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center; }
+  .badge { display:inline-flex; gap:8px; align-items:center; background:#fff; border-radius:999px; padding:6px 14px; font-size:14px; box-shadow:0 2px 10px rgba(15,23,42,.06); margin-bottom:18px; }
+  .stars { color:#f59e0b; letter-spacing:1px; }
+  h1 { font-size:42px; line-height:1.15; margin-bottom:16px; }
+  h1 span { color:var(--teal); }
+  .lead { font-size:18px; color:var(--muted); margin-bottom:26px; max-width:560px; }
+  .cta { display:flex; gap:12px; flex-wrap:wrap; }
+  .card-hero { background:#fff; border-radius:20px; padding:26px; box-shadow:0 10px 30px rgba(15,23,42,.08); }
+  .card-hero h3 { margin-bottom:12px; }
+  .info { display:flex; gap:12px; margin:12px 0; color:var(--muted); font-size:15px; }
+  .info b { color:var(--ink); display:block; }
+  .ico { width:36px; height:36px; border-radius:10px; background:var(--mint); color:var(--teal); display:grid; place-items:center; flex:none; font-size:18px; }
+  section { padding:70px 0; }
+  .title { text-align:center; margin-bottom:40px; }
+  .title h2 { font-size:32px; margin-bottom:8px; }
+  .title p { color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .svc { background:var(--bg); border:1px solid #e2e8f0; border-radius:16px; padding:24px; transition:.2s; }
+  .svc:hover { transform:translateY(-4px); box-shadow:0 10px 24px rgba(15,23,42,.08); background:#fff; }
+  .svc .ico { margin-bottom:14px; }
+  .svc h3 { font-size:18px; margin-bottom:6px; }
+  .svc p { color:var(--muted); font-size:15px; }
+  .about { background:var(--bg); }
+  .about-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:40px; align-items:center; }
+  .photo { aspect-ratio:4/5; border-radius:20px; background:linear-gradient(160deg,#99f6e4,#0f766e); display:grid; place-items:center; color:#fff; font-size:64px; font-weight:800; }
+  .ticks { list-style:none; margin-top:16px; }
+  .ticks li { padding-left:28px; position:relative; margin:8px 0; }
+  .ticks li::before { content:"✓"; position:absolute; left:0; color:var(--teal); font-weight:800; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; counter-reset:s; }
+  .step { text-align:center; padding:20px; }
+  .step::before { counter-increment:s; content:counter(s); display:grid; place-items:center; width:48px; height:48px; margin:0 auto 12px; border-radius:50%; background:var(--teal); color:#fff; font-weight:800; font-size:20px; }
+  .reviews { background:linear-gradient(135deg,#0f766e,#0e7490); color:#fff; }
+  .reviews .title p { color:#ccfbf1; }
+  .rev { background:rgba(255,255,255,.1); border-radius:16px; padding:22px; }
+  .rev .stars { margin-bottom:8px; }
+  .rev p { font-size:15px; }
+  .rev small { display:block; margin-top:10px; color:#ccfbf1; }
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+  form { background:var(--bg); border-radius:16px; padding:24px; display:grid; gap:12px; }
+  input, select, textarea { width:100%; padding:12px 14px; border:1px solid #cbd5e1; border-radius:10px; font:inherit; background:#fff; }
+  iframe { width:100%; height:100%; min-height:320px; border:0; border-radius:16px; }
+  footer { background:var(--ink); color:#cbd5e1; padding:30px 0; font-size:14px; text-align:center; }
+  .wa-float { position:fixed; right:18px; bottom:18px; background:#22c55e; color:#fff; width:58px; height:58px; border-radius:50%; display:grid; place-items:center; font-size:28px; box-shadow:0 8px 20px rgba(34,197,94,.45); z-index:20; }
+  @media (max-width:860px) {
+    .hero-grid, .about-grid, .contact-grid { grid-template-columns:1fr; }
+    .grid, .steps { grid-template-columns:1fr; }
+    h1 { font-size:28px; }
+    .nav ul, .nav .btn { display:none; }
+    .hero { padding:40px 0; }
+    section { padding:48px 0; }
+    .card-hero { padding:20px; }
+    .cta .btn { flex:1; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Free demo design by Mujahid Ali, web developer (English &amp; Arabic websites). Final content and photos will be set with the clinic.</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">Hayat Rehab<small>Rehabilitation Center · Sharjah</small></a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn" href="https://wa.me/971555101986?text=Assalam-o-Alaikum%2C%20mujhe%20appointment%20chahiye" target="_blank">Book on WhatsApp</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge"><span class="stars">★★★★★</span> <b>5.0</b> rating on Google · 3 reviews</div>
+      <h1>Pain-free movement, <span>back in your life.</span></h1>
+      <p class="lead">Expert physiotherapy in Sharjah for back and neck pain, joint problems, sports injuries and recovery after surgery.</p>
+      <div class="cta">
+        <a class="btn" href="https://wa.me/971555101986?text=Assalam-o-Alaikum%2C%20mujhe%20appointment%20chahiye" target="_blank">Book Appointment</a>
+        <a class="btn ghost" href="tel:+971555101986">Call +971 55 510 1986</a>
+      </div>
+    </div>
+    <div class="card-hero">
+      <h3>Visit the clinic</h3>
+      <div class="info"><div class="ico">📍</div><div><b>Address</b>Asas Building, Maleha St, Sharjah</div></div>
+      <div class="info"><div class="ico">🕒</div><div><b>Timings</b>Call or WhatsApp to book your time</div></div>
+      <div class="info"><div class="ico">📞</div><div><b>Phone / WhatsApp</b>+971 55 510 1986</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="title"><h2>Our Treatments</h2><p>Personal treatment plans for every patient</p></div>
+    <div class="grid">
+      <div class="svc"><div class="ico">🦴</div><h3>Back &amp; Neck Pain</h3><p>Relief from lower back pain, cervical pain, sciatica and posture problems.</p></div>
+      <div class="svc"><div class="ico">🦵</div><h3>Joint &amp; Knee Pain</h3><p>Treatment for arthritis, frozen shoulder, knee pain and stiff joints.</p></div>
+      <div class="svc"><div class="ico">⚽</div><h3>Sports Injuries</h3><p>Sprains, strains and muscle injuries, with a safe return to activity.</p></div>
+      <div class="svc"><div class="ico">🏥</div><h3>Rehabilitation</h3><p>Guided recovery after surgery, fractures and stroke.</p></div>
+      <div class="svc"><div class="ico">🧠</div><h3>Neuro Physiotherapy</h3><p>Therapy for stroke, nerve and balance problems.</p></div>
+      <div class="svc"><div class="ico">🏠</div><h3>Home Visits</h3><p>Sessions at home for elderly and bed-bound patients.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="photo">HR</div>
+    <div>
+      <h2 style="font-size:30px;margin-bottom:10px">Welcome to Hayat Rehabilitation Center</h2>
+      <p style="color:var(--muted)">Patients rate Hayat Rehabilitation Center 5.0 on Google. Every treatment starts with a proper assessment, followed by a clear plan that fits your routine.</p>
+      <ul class="ticks">
+        <li>Qualified physiotherapists</li>
+        <li>Personal treatment plan</li>
+        <li>Home visits available</li>
+        <li>Arabic &amp; English website version included</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="title"><h2>How It Works</h2><p>Three simple steps to start your treatment</p></div>
+    <div class="steps">
+      <div class="step"><h3>Book on WhatsApp</h3><p style="color:var(--muted)">Send a message and choose a time that suits you.</p></div>
+      <div class="step"><h3>Assessment</h3><p style="color:var(--muted)">We check your problem and explain the treatment plan.</p></div>
+      <div class="step"><h3>Recover</h3><p style="color:var(--muted)">Regular sessions and home exercises for lasting relief.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="title"><h2>What Patients Say</h2><p>5.0 ★ average from 3 Google reviews</p></div>
+    <div class="grid">
+      <div class="rev"><div class="stars">★★★★★</div><p>My back pain is much better after a few sessions.</p><small>Patient review (sample)</small></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>Very professional therapists, highly recommended.</p><small>Patient review (sample)</small></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>Clean center and caring staff.</p><small>Patient review (sample)</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="title"><h2>Book an Appointment</h2><p>Send your details and we will confirm on WhatsApp</p></div>
+    <div class="contact-grid">
+      <form onsubmit="event.preventDefault(); const f=new FormData(this); const t='Assalam-o-Alaikum! Appointment request:%0AName: '+encodeURIComponent(f.get('n'))+'%0AProblem: '+encodeURIComponent(f.get('p'))+'%0APreferred time: '+encodeURIComponent(f.get('t')); window.open('https://wa.me/971555101986?text='+t,'_blank');">
+        <input name="n" placeholder="Your name" required>
+        <select name="p"><option>Back / Neck pain</option><option>Joint / Knee pain</option><option>Sports injury</option><option>Rehabilitation</option><option>Neuro</option><option>Home visit</option><option>Other</option></select>
+        <input name="t" placeholder="Preferred day and time">
+        <button class="btn" type="submit" style="border:0;cursor:pointer">Send on WhatsApp</button>
+      </form>
+      <iframe loading="lazy" src="https://maps.google.com/maps?q=Hayat%20Rehabilitation%20Center%20Maleha%20St%20Sharjah&z=16&output=embed" title="Clinic location"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Hayat Rehabilitation Center · Sharjah, UAE · +971 55 510 1986</div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/971555101986" target="_blank" aria-label="WhatsApp">💬</a>
+</body>
+</html>
